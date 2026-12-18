@@ -291,3 +291,7 @@ textarea:focus-visible, button:focus-visible { outline: 4px solid var(--sky); ou
 
 /* footer with more links */
 .site-footer nav { gap: 0 22px; }
+
+/* Logo image (Option 3 letter tiles, picked by the Boss 2026-12-18) */
+.logo-img { height: 46px; width: auto; display: block; }
+@media (max-width: 420px) { .logo-img { height: 36px; } }

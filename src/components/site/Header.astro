@@ -1,6 +1,8 @@
 ---
+import { Image } from 'astro:assets';
 import { getHomePermalink } from '~/utils/permalinks';
 import { headerLinks } from '~/navigation';
+import logo from '~/assets/images/brand/logo-horizontal.png';
 
 const path = Astro.url.pathname;
 ---
@@ -8,7 +10,15 @@ const path = Astro.url.pathname;
 <header class="site-header">
   <div class="wrap">
     <a class="logo" href={getHomePermalink()} aria-label="Bibo Busy Books home"
-      ><span class="mark" aria-hidden="true">B</span><span>Bibo <span class="b2">Busy Books</span></span></a
+      ><Image
+        src={logo}
+        alt="Bibo Busy Books"
+        class="logo-img"
+        height={46}
+        widths={[260, 520, 780]}
+        sizes="260px"
+        loading="eager"
+      /></a
     >
     <nav class="nav" aria-label="Main">
       {
