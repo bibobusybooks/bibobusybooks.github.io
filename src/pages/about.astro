@@ -1,0 +1,49 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Art from '~/components/art/Art.astro';
+import { FEATURED_BOOK as book } from '~/data/books';
+import { getPermalink } from '~/utils/permalinks';
+
+const metadata = {
+  title: 'About us',
+  description:
+    'Bibo Busy Books makes printable, reusable busy books with our own cute art. Every page is checked before it goes in a book.',
+};
+---
+
+<Layout metadata={metadata}>
+  <section class="section confetti">
+    <div class="wrap center" style="max-width:820px">
+      <div class="about-kids"><Art name="girl" /><Art name="boy" /></div>
+      <h1 style="font-size:clamp(2rem,5vw,3rem)">About <span class="accent">Bibo Busy Books</span></h1>
+      <p class="lead">
+        We make printable busy books with our own cute art, one hands-on page at a time. Every page is checked before it
+        goes in a book.
+      </p>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap prose" style="margin:0 auto">
+      <h2>What we make</h2>
+      <p>
+        Busy books are pages kids can touch and move: match, build, sort and stick with velcro dots. You print them,
+        laminate them and use them again and again. Each book follows early-learning skills like letters, sounds,
+        numbers, cutting and feelings.
+      </p>
+      <h2>How we make it</h2>
+      <ul>
+        <li>Our own characters and drawings. No copies of TV or brand characters.</li>
+        <li>Every page has a clear learning goal and short, simple instructions.</li>
+        <li>Every page is checked: counts, spelling, print size at US Letter and A4, and kid safety.</li>
+        <li>Cut-outs always come with an adult-supervision note.</li>
+      </ul>
+      <h2>Who it's for</h2>
+      <p>Parents, preschool and kindergarten teachers, and homeschoolers.</p>
+      <div class="btn-row" style="margin-top:24px">
+        <a class="btn primary" href={getPermalink(`/books/${book.slug}/`)}>See our first book</a>
+        <a class="btn" href={getPermalink('/contact/')}>Send us a message</a>
+      </div>
+    </div>
+  </section>
+</Layout>

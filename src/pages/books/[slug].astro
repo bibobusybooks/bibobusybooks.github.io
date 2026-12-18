@@ -1,0 +1,211 @@
+---
+// Book page, one per entry in src/data/books.ts → /books/<slug>/
+import { Image, getImage } from 'astro:assets';
+import Layout from '~/layouts/PageLayout.astro';
+import Art from '~/components/art/Art.astro';
+import Faq from '~/components/site/Faq.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { BOOKS, type Book } from '~/data/books';
+import { getHomePermalink, getPermalink, getCanonical } from '~/utils/permalinks';
+
+export function getStaticPaths() {
+  return BOOKS.map((book) => ({ params: { slug: book.slug }, props: { book } }));
+}
+
+interface Props {
+  book: Book;
+}
+const { book } = Astro.props;
+
+const MAIN_SIZES = '(min-width: 1160px) 660px, (min-width: 940px) 56vw, 92vw';
+const gallery = await Promise.all(
+  book.previews.map(async (p) => {
+    const img = await getImage({ src: p.image, widths: [500, 800, 1100], sizes: MAIN_SIZES, format: 'webp' });
+    return { ...p, src: img.src, srcset: img.srcSet.attribute };
+  })
+);
+const first = gallery[0];
+const samplerHref = getPermalink('/free-sampler/');
+const cover = await getImage({ src: book.cover, width: 1200, format: 'webp' });
+
+const metadata = {
+  title: book.seoTitle,
+  description: `${book.description} Printable PDF, US Letter + A4.`,
+};
+
+const productSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: `${book.title} ${book.titleAccent}`,
+  description: book.description,
+  image: String(new URL(cover.src, Astro.site)),
+  brand: { '@type': 'Brand', name: 'Bibo Busy Books' },
+  url: String(getCanonical(Astro.url.pathname)),
+};
+---
+
+<Layout metadata={metadata}>
+  <StructuredData slot="head" schema={productSchema} />
+
+  <div class="confetti">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href={getHomePermalink()}>Home</a> &nbsp;/&nbsp; <a href={Astro.url.pathname}>Shop</a> &nbsp;/&nbsp; {book.title}
+      </nav>
+
+      <div class="book-top">
+        <!-- GALLERY -->
+        <div class="gallery">
+          <div class="main">
+            <img src={first.src} srcset={first.srcset} sizes={MAIN_SIZES} width={first.image.width} height={first.image.height} alt={first.alt} fetchpriority="high" />
+          </div>
+          <ul class="thumbs" aria-label="Preview pictures">
+            {
+              gallery.map((g, i) => (
+                <li>
+                  <button type="button" aria-current={i === 0 ? 'true' : 'false'} data-src={g.src} data-srcset={g.srcset} data-w={g.image.width} data-h={g.image.height} aria-label={`Show: ${g.alt}`}>
+                    <Image src={g.image} widths={[180, 320]} sizes="(min-width: 940px) 150px, 22vw" alt={g.alt} />
+                  </button>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <!-- BUY BOX -->
+        <aside class="buy card" aria-label="Buy">
+          <h1 style="font-size:clamp(1.9rem,4.5vw,2.5rem)">{book.title} <span class="accent">{book.titleAccent}</span></h1>
+          <p style="margin-bottom:6px">{book.description}</p>
+          <ul class="meta">{book.meta.map((m) => <li>{m}</li>)}</ul>
+          <div class="price" aria-label="Price: 9 dollars or more">{book.price} <small>{book.priceNote}</small></div>
+          <p class="fine" style="margin:4px 0 16px">Checkout and download on Gumroad.</p>
+          <a class="btn primary big" href={book.gumroadUrl}>Get the busy book</a>
+          <p class="after">Digital download. Nothing is shipped.</p>
+          <a class="free-link" href={samplerHref}>Try 5 pages free first →</a>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHAT'S INSIDE -->
+  <section class="section alt">
+    <div class="wrap">
+      <h2>What's inside</h2>
+      <p class="lead">{book.insideLead}</p>
+      <ul class="inside">
+        {
+          book.inside.map((it) => (
+            <li>
+              <span class="n" style={`background:${it.color}`}>{it.n}</span>
+              <div>
+                <h3>{it.title}</h3>
+                <p>{it.text}</p>
+                {it.levels && (
+                  <div class="levels">
+                    <span class="lv lv1">Level 1 easy</span>
+                    <span class="lv lv2">Level 2 medium</span>
+                    <span class="lv lv3">Level 3 harder</span>
+                  </div>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- SKILLS BY AREA -->
+  <section class="section confetti">
+    <div class="wrap">
+      <h2>Skills by area</h2>
+      <div class="areas">
+        {
+          book.areas.map((a) => {
+            const bg = { letters: 'var(--lavender)', numbers: 'var(--mint)', cutting: '#e6f3fc', feelings: '#ffe6ee', sounds: '#fff3c4' }[a.tile];
+            return (
+              <div class="area card">
+                <h3>
+                  <span class="tile" style={`background:${bg}`}><Art name={a.tile} /></span>
+                  {a.title}
+                </h3>
+                <ul>{a.items.map((t) => <li set:html={t} />)}</ul>
+              </div>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO IT'S FOR -->
+  <section class="section alt">
+    <div class="wrap">
+      <h2 class="center">Who it's for</h2>
+      <div class="who">
+        {
+          book.who.map((w) => (
+            <div class="card">
+              <Art name={w.art} />
+              <h3>{w.title}</h3>
+              <p>{w.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW TO USE -->
+  <section class="section confetti">
+    <div class="wrap" style="max-width:860px">
+      <h2>How to use it</h2>
+      <ol class="howto">{book.howto.map((h) => <li><p set:html={h} /></li>)}</ol>
+      <p class="need" set:html={book.howtoNeed} />
+      <div class="safety"><span class="i" aria-hidden="true">!</span><p set:html={book.safety} /></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section alt">
+    <div class="wrap">
+      <h2 class="center">Questions</h2>
+      <Faq items={book.faq} />
+    </div>
+  </section>
+
+  <!-- FREE SAMPLER LINK -->
+  <section class="section confetti">
+    <div class="wrap">
+      <div class="sampler-band card">
+        <Image src={book.samplerCover} widths={[220, 440]} sizes="220px" alt={book.samplerCoverAlt} />
+        <div>
+          <h2 style="margin-bottom:.25em">Not sure yet? Try 5 pages free.</h2>
+          <p style="margin:0">The {book.samplerTitle} has the {book.samplerPages}.</p>
+        </div>
+        <a class="btn big" href={samplerHref}>Get the free pages</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="buybar" slot="after">
+    <span class="p">{book.price}</span><a class="btn primary" href={book.gumroadUrl}>Get the busy book</a>
+  </div>
+</Layout>
+
+<script>
+  // gallery thumbnails swap the main picture
+  const main = document.querySelector<HTMLImageElement>('.gallery .main img');
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.gallery .thumbs button');
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      if (!main) return;
+      main.srcset = b.dataset.srcset || '';
+      main.src = b.dataset.src || '';
+      main.width = Number(b.dataset.w);
+      main.height = Number(b.dataset.h);
+      main.alt = b.querySelector('img')?.alt || '';
+      buttons.forEach((x) => x.setAttribute('aria-current', String(x === b)));
+    })
+  );
+</script>

@@ -1,0 +1,22 @@
+/* Tailwind v4 (from AstroWind), without Preflight so the Bibo design (site.css) looks exactly like the approved mockups.
+   Tailwind utility classes can still be used in pages if needed. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@theme {
+  --font-sans: 'Poppins', 'Century Gothic', 'URW Gothic', 'Avant Garde', system-ui, sans-serif;
+  --color-cream: #fff6e6;
+  --color-cream-2: #fff1d6;
+  --color-navy: #2e3a6b;
+  --color-ink: #3b3355;
+  --color-muted: #5a5475;
+  --color-coral: #ff8a80;
+  --color-coral-ink: #b3372f;
+  --color-mint: #9fe0c0;
+  --color-lavender: #c3b1f0;
+  --color-sky: #8ccbf2;
+  --color-butter: #ffe07a;
+  --color-pink: #ffb3c7;
+  --color-peach: #ffc29a;
+}

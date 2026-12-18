@@ -1,0 +1,28 @@
+---
+// FAQ with <details>; only the first one is open. Also emits FAQPage structured data.
+import StructuredData from '~/components/common/StructuredData.astro';
+
+interface Props {
+  items: { q: string; a: string }[];
+}
+const { items } = Astro.props;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
+};
+---
+
+<div class="faq">
+  {
+    items.map((i, n) => (
+      <details open={n === 0}>
+        <summary>{i.q}</summary>
+        <div class="a">
+          <p>{i.a}</p>
+        </div>
+      </details>
+    ))
+  }
+</div>
+<StructuredData schema={schema} />

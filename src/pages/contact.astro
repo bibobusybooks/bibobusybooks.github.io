@@ -1,0 +1,29 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import ContactForm from '~/components/site/ContactForm.astro';
+
+const metadata = {
+  title: 'Contact',
+  description: 'Questions about a busy book, a file that will not open, or a missing page? Send Bibo Busy Books a message.',
+};
+---
+
+<Layout metadata={metadata}>
+  <section class="section confetti">
+    <div class="wrap">
+      <div class="center" style="max-width:720px;margin:0 auto 26px">
+        <h1 style="font-size:clamp(2rem,5vw,3rem)">Contact us</h1>
+        <p class="lead">
+          A question about a book, a file that will not open, or something missing? Send us a message and we will reply
+          by email.
+        </p>
+      </div>
+      <div class="card contact-card" style="margin:0 auto">
+        <ContactForm />
+      </div>
+      <p class="fine center" style="margin-top:18px">
+        Bought on Gumroad? Your receipt email also has a link to download your files again.
+      </p>
+    </div>
+  </section>
+</Layout>

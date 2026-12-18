@@ -1,0 +1,93 @@
+---
+// Our own flat vector art as inline SVG (no JavaScript needed). Ported from website/mockups/js/art.js.
+export type ArtName =
+  | 'hero' | 'print' | 'laminate' | 'again' | 'letters' | 'sounds' | 'numbers' | 'cutting' | 'feelings'
+  | 'house' | 'star' | 'book' | 'school' | 'girl' | 'boy';
+
+interface Props {
+  name: ArtName;
+}
+const { name } = Astro.props;
+
+const INK = '#3b3355';
+const FONT = 'Poppins, Century Gothic, sans-serif';
+
+function hero() {
+  let tf = '';
+  for (let r = 0; r < 2; r++)
+    for (let c = 0; c < 5; c++) {
+      const x = 95 + c * 56,
+        y = 395 + r * 54,
+        i = r * 5 + c;
+      tf += `<rect x="${x}" y="${y}" width="56" height="54" fill="#fff" stroke="${INK}" stroke-width="4"/>`;
+      tf +=
+        i < 6
+          ? `<circle cx="${x + 28}" cy="${y + 27}" r="18" fill="#ff8a80" stroke="${INK}" stroke-width="4"/>`
+          : `<circle cx="${x + 28}" cy="${y + 27}" r="16" fill="none" stroke="#b9b3cc" stroke-width="3" stroke-dasharray="5 5"/>`;
+    }
+  return `<svg viewBox="0 0 460 620" role="img" aria-label="Two smiling kids holding a busy book page with a ten-frame and the word cat">
+    <use href="#girl" x="22" y="140" width="210" height="336"/>
+    <use href="#boy" x="228" y="140" width="210" height="336"/>
+    <g transform="rotate(-3 230 460)">
+      <rect x="60" y="330" width="340" height="262" rx="22" fill="#fff" stroke="${INK}" stroke-width="6"/>
+      <rect x="60" y="330" width="340" height="44" rx="22" fill="#c3b1f0" stroke="${INK}" stroke-width="6"/>
+      <rect x="63" y="352" width="334" height="20" fill="#c3b1f0"/>
+      ${tf}
+      <g font-family="${FONT}" font-weight="700" font-size="40" text-anchor="middle">
+        <rect x="110" y="505" width="62" height="62" rx="12" fill="#eef4fb" stroke="${INK}" stroke-width="4"/>
+        <rect x="182" y="505" width="62" height="62" rx="12" fill="#fdeef3" stroke="#f19a9c" stroke-width="5"/>
+        <rect x="254" y="505" width="62" height="62" rx="12" fill="#eef4fb" stroke="${INK}" stroke-width="4"/>
+        <text x="141" y="549" fill="#24407a">c</text><text x="213" y="549" fill="#e5484d">a</text><text x="285" y="549" fill="#24407a">t</text>
+      </g>
+      <use href="#cat" x="326" y="500" width="66" height="66"/>
+      <path d="M318 376 L360 376 L288 492 L246 492Z" fill="#fff" opacity=".45"/>
+      <path d="M374 376 L390 376 L318 492 L302 492Z" fill="#fff" opacity=".4"/>
+      <g fill="#c68a5e" stroke="${INK}" stroke-width="5"><circle cx="95" cy="338" r="17"/><circle cx="178" cy="334" r="17"/></g>
+      <g fill="#f2c7a0" stroke="${INK}" stroke-width="5"><circle cx="285" cy="334" r="17"/><circle cx="368" cy="338" r="17"/></g>
+    </g>
+    <g fill="#ffe07a" stroke="${INK}" stroke-width="4" stroke-linejoin="round">
+      <path d="M40 70 Q46 92 66 98 Q46 104 40 126 Q34 104 14 98 Q34 92 40 70Z"/>
+      <path d="M420 40 Q424 56 438 60 Q424 64 420 80 Q416 64 402 60 Q416 56 420 40Z"/>
+      <path d="M430 520 Q434 536 448 540 Q434 544 430 560 Q426 544 412 540 Q426 536 430 520Z"/>
+    </g>
+  </svg>`;
+}
+
+const sym = (id: string, vb = '0 0 100 100') => `<svg viewBox="${vb}" aria-hidden="true"><use href="#${id}"/></svg>`;
+
+const again = `<svg viewBox="0 0 100 100" aria-hidden="true">
+  <rect x="18" y="22" width="64" height="56" rx="10" fill="#fff" stroke="${INK}" stroke-width="4"/>
+  <rect x="30" y="36" width="20" height="20" rx="5" fill="#eef4fb" stroke="${INK}" stroke-width="3.5"/>
+  <text x="40" y="52" font-family="${FONT}" font-weight="700" font-size="15" text-anchor="middle" fill="#24407a">a</text>
+  <circle cx="66" cy="46" r="9" fill="none" stroke="#b9b3cc" stroke-width="3" stroke-dasharray="4 4"/>
+  <path d="M60 86 Q86 86 90 60" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>
+  <path d="M83 64 L90 56 L95 66" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M78 12 Q80 19 87 21 Q80 23 78 30 Q76 23 69 21 Q76 19 78 12Z" fill="#ffe07a" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+</svg>`;
+
+const txt = (t: string, size: number) =>
+  `<svg viewBox="0 0 100 100" aria-hidden="true"><text x="50" y="${50 + size * 0.35}" font-family="${FONT}" font-weight="700" font-size="${size}" text-anchor="middle" fill="#2e3a6b">${t}</text></svg>`;
+
+const ART: Record<ArtName, () => string> = {
+  hero,
+  print: () => sym('printer'),
+  laminate: () => sym('laminator'),
+  again: () => again,
+  letters: () => txt('Aa', 44),
+  sounds: () =>
+    `<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sun" x="30" y="2" width="68" height="68"/><text x="30" y="88" font-family="${FONT}" font-weight="700" font-size="46" text-anchor="middle" fill="#24407a">s</text></svg>`,
+  numbers: () => txt('123', 36),
+  cutting: () => sym('scissors'),
+  feelings: () => sym('heart'),
+  girl: () => sym('girl', '0 0 100 160'),
+  boy: () => sym('boy', '0 0 100 160'),
+  house: () => sym('house'),
+  star: () => sym('star'),
+  book: () =>
+    `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 26 Q30 14 10 20 L10 80 Q30 74 50 86 Q70 74 90 80 L90 20 Q70 14 50 26Z" fill="#fff" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><path d="M50 26 L50 86" stroke="${INK}" stroke-width="4"/><path d="M20 34 Q30 31 40 35 M20 46 Q30 43 40 47 M60 35 Q70 31 80 34 M60 47 Q70 43 80 46" stroke="#8ccbf2" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
+  school: () =>
+    `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="22" width="76" height="52" rx="6" fill="#9fe0c0" stroke="${INK}" stroke-width="4"/><rect x="18" y="28" width="64" height="40" rx="3" fill="#3d6b5a" stroke="${INK}" stroke-width="3"/><text x="50" y="56" font-family="${FONT}" font-weight="700" font-size="20" text-anchor="middle" fill="#fff">ABC</text><rect x="30" y="74" width="6" height="16" fill="#c99a6b" stroke="${INK}" stroke-width="3"/><rect x="64" y="74" width="6" height="16" fill="#c99a6b" stroke="${INK}" stroke-width="3"/></svg>`,
+};
+---
+
+<Fragment set:html={ART[name]()} />

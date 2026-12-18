@@ -1,0 +1,47 @@
+---
+// Free Sampler sign-up: email + consent → Apps Script → "subscribers" tab. Thank-you state links to the Sampler.
+import { PUBLIC_FORMS_URL } from '~/config';
+import { getPermalink } from '~/utils/permalinks';
+import type { Book } from '~/data/books';
+
+interface Props {
+  book: Book;
+  source: string; // where the sign-up came from, e.g. "home", "free-sampler-page"
+  id?: string;
+}
+const { book, source, id = 'sampler-form' } = Astro.props;
+const thanksId = `${id}-thanks`;
+---
+
+<form class="form" method="post" action={PUBLIC_FORMS_URL} data-forms-url={PUBLIC_FORMS_URL} data-thanks={thanksId} id={id} novalidate={false}>
+  <input type="hidden" name="type" value="subscribe" />
+  <input type="hidden" name="source" value={source} />
+  <input type="hidden" name="book" value={book.slug} />
+  <label class="field"
+    >Your email
+    <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required maxlength="200" />
+  </label>
+  <div class="hp" aria-hidden="true">
+    <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+  </div>
+  <label class="check"
+    ><input type="checkbox" name="consent" value="yes" required />
+    <span>Send me the free pages and news about new books.</span></label
+  >
+  <button class="btn primary big" type="submit">Get the free pages</button>
+  <p class="form-status" role="status" aria-live="polite" hidden></p>
+  <p class="fine">
+    We only use your email for this. Unsubscribe any time. Read our <a href={getPermalink('/privacy/')}>Privacy page</a>.
+  </p>
+</form>
+
+<div class="thanks" id={thanksId} hidden>
+  <h2 tabindex="-1">Thank you! Your free pages are ready.</h2>
+  <p>Get the {book.samplerTitle} ({book.samplerPages}) on our Gumroad page. It is free.</p>
+  <a class="btn primary big" href={book.samplerUrl}>Download the free Sampler</a>
+  <p class="fine" style="margin-top:14px">Tip: print at "Actual size" (100%). Adult supervision needed for cut-outs.</p>
+</div>
+
+<script>
+  import '~/scripts/forms';
+</script>

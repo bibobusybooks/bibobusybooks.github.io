@@ -1,0 +1,45 @@
+# Bibo Busy Books: site settings (AstroWind config format).
+# GitHub Pages project site: https://migsbaldemor-max.github.io/bibo-busy-books/
+site:
+  name: Bibo Busy Books
+  site: 'https://migsbaldemor-max.github.io'
+  base: '/bibo-busy-books'
+  trailingSlash: true
+
+  googleSiteVerificationId: null
+
+# Default SEO metadata
+metadata:
+  title:
+    default: 'Bibo Busy Books: printable, reusable busy books for kids'
+    template: '%s | Bibo Busy Books'
+  description: 'Printable, reusable educational busy books for little learners. Print, laminate and play again. Try the free Kinder Ready Sampler.'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: Bibo Busy Books
+    images:
+      - url: '~/assets/images/og-cover.png'
+        width: 1280
+        height: 720
+    type: website
+  twitter:
+    cardType: summary_large_image
+
+i18n:
+  language: en
+  textDirection: ltr
+
+# Blog is off for now (turn on later for tips posts).
+apps:
+  blog:
+    isEnabled: false
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null
+
+ui:
+  theme: 'light:only'

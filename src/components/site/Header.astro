@@ -1,0 +1,23 @@
+---
+import { getHomePermalink } from '~/utils/permalinks';
+import { headerLinks } from '~/navigation';
+
+const path = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href={getHomePermalink()} aria-label="Bibo Busy Books home"
+      ><span class="mark" aria-hidden="true">B</span><span>Bibo <span class="b2">Busy Books</span></span></a
+    >
+    <nav class="nav" aria-label="Main">
+      {
+        headerLinks.map((l) => (
+          <a href={l.href} aria-current={path.includes(l.match) ? 'page' : undefined}>
+            {l.text}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>

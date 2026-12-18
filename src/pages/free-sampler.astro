@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '~/layouts/PageLayout.astro';
+import SamplerForm from '~/components/site/SamplerForm.astro';
+import { FEATURED_BOOK as book } from '~/data/books';
+import { getPermalink } from '~/utils/permalinks';
+
+const metadata = {
+  title: 'Free Kinder Ready Sampler: 5 free busy book pages',
+  description:
+    'Get 5 free printable busy book pages for ages 5–6: checklist, cutting strips, name builder, ten-frame and build a word. US Letter + A4.',
+};
+---
+
+<Layout metadata={metadata}>
+  <section class="section confetti" id="sampler">
+    <div class="wrap">
+      <div class="signup card">
+        <Image class="sampler-img" src={book.samplerCover} widths={[300, 600]} sizes="300px" alt={book.samplerCoverAlt} loading="eager" />
+        <div>
+          <div class="signup-intro">
+          <span class="eyebrow" style="background:#fff">Free</span>
+          <h1 style="font-size:clamp(1.9rem,4.5vw,2.6rem)">Try 5 pages free</h1>
+          <p>
+            The {book.samplerTitle}: {book.samplerPages}, plus their cut-out pieces. Printable PDF in US Letter and A4,
+            for ages 5–6.
+          </p>
+          </div>
+          <SamplerForm book={book} source="free-sampler-page" id="page-sampler" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap center" style="max-width:820px">
+      <h2>Like the free pages?</h2>
+      <p class="lead">
+        The full {book.title} {book.titleAccent} has {book.facts.bookPages} book pages, {book.facts.pieces} cut-out pieces
+        and an answer key.
+      </p>
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn primary" href={getPermalink(`/books/${book.slug}/`)}>See the full book</a>
+      </div>
+    </div>
+  </section>
+</Layout>

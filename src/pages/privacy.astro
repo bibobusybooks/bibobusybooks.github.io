@@ -1,0 +1,56 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import { getPermalink } from '~/utils/permalinks';
+
+const metadata = {
+  title: 'Privacy',
+  description: 'What Bibo Busy Books collects (your email, and your name and message if you contact us), why, and how to unsubscribe or delete it.',
+};
+const contact = getPermalink('/contact/');
+---
+
+<Layout metadata={metadata}>
+  <section class="section">
+    <div class="wrap prose">
+      <h1 style="font-size:clamp(2rem,5vw,2.8rem)">Privacy</h1>
+      <p class="lead">Short and plain: what we collect, why, and how to remove it. Last updated: December 18, 2026.</p>
+
+      <h2>What we collect</h2>
+      <ul>
+        <li><b>Free Sampler sign-up:</b> your email address, that you ticked the "send me" box, the date, and which page you signed up on.</li>
+        <li><b>Contact form:</b> your name, your email address, your message and the date.</li>
+      </ul>
+      <p>We do not ask for anything else. We do not use advertising trackers on this site.</p>
+
+      <h2>Why</h2>
+      <ul>
+        <li>To send you the free pages and, if you said yes, short emails about new books.</li>
+        <li>To answer your message.</li>
+      </ul>
+
+      <h2>Where it is kept</h2>
+      <p>
+        Your details are saved in a private Google Sheet that only we can open (Google stores it for us). We never sell
+        your data, and we never give it to anyone else.
+      </p>
+
+      <h2>Buying a book</h2>
+      <p>
+        Checkout and downloads happen on Gumroad. This site never sees your card details. Gumroad has its own privacy
+        policy for what it collects at checkout.
+      </p>
+
+      <h2>Unsubscribe or delete your data</h2>
+      <p>
+        Every email from us has a way to unsubscribe. To stop emails, or to have your details deleted, send us a message
+        with the <a href={contact}>contact form</a>. Use the same email address and we will remove it.
+      </p>
+
+      <h2>Kids</h2>
+      <p>This site is for grown-ups (parents and teachers). Please do not let children fill in the forms.</p>
+
+      <h2>Questions</h2>
+      <p>Use the <a href={contact}>contact form</a>. We are happy to help.</p>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,170 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '~/layouts/PageLayout.astro';
+import Art from '~/components/art/Art.astro';
+import SamplerForm from '~/components/site/SamplerForm.astro';
+import Faq from '~/components/site/Faq.astro';
+import { FEATURED_BOOK as book } from '~/data/books';
+import { getPermalink } from '~/utils/permalinks';
+
+const bookHref = getPermalink(`/books/${book.slug}/`);
+
+const metadata = {
+  title: 'Bibo Busy Books: printable, reusable busy books for kids',
+  ignoreTitleTemplate: true,
+  description:
+    'Printable, reusable educational busy books for little learners. Print, laminate and play again. Try the free Kinder Ready Sampler.',
+};
+
+const faq = [
+  { q: 'What do I get?', a: 'A ZIP file with the PDF in two paper sizes. For Kinder Ready that is a 41-page PDF: cover, how-to page, 20 book pages, a 2-page answer key and 17 cut-out sheets.' },
+  { q: 'Which paper sizes?', a: 'US Letter and A4, both landscape. Print the one that matches your paper at "Actual size" (100%).' },
+  { q: 'Will anything be shipped?', a: 'No. It is a digital download only. Because it is a digital file, all sales are final. If a file will not open or something is missing, message us and we will fix it.' },
+  { q: 'Is it safe for small kids?', a: 'Adult supervision is needed. Small pieces: keep away from children under 3. An adult cuts, or watches all cutting, and handles the laminator and velcro.' },
+];
+
+const skills = [
+  { art: 'letters', label: 'Letters', bg: 'var(--lavender)' },
+  { art: 'sounds', label: 'Sounds', bg: '#fff3c4' },
+  { art: 'numbers', label: 'Numbers', bg: 'var(--mint)' },
+  { art: 'cutting', label: 'Cutting', bg: '#e6f3fc' },
+  { art: 'feelings', label: 'Feelings', bg: '#ffe6ee' },
+] as const;
+---
+
+<Layout metadata={metadata}>
+  <!-- HERO -->
+  <section class="hero confetti">
+    <div class="wrap grid">
+      <div>
+        <span class="eyebrow">Printable PDF busy books</span>
+        <h1>Busy book pages <span class="accent">kids can play again</span></h1>
+        <p class="sub">
+          Print, laminate and add velcro dots. Our busy books turn letters, sounds, numbers, cutting and feelings into
+          pages kids can do again and again.
+        </p>
+        <ul class="facts" aria-label="Quick facts">
+          <li>Instant download</li><li>US Letter + A4</li><li>Our own art</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn primary big" href="#sampler">Get the free pages</a>
+          <a class="btn big" href={bookHref}>Shop busy books</a>
+        </div>
+      </div>
+      <div class="hero-art"><Art name="hero" /></div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section alt" id="how">
+    <div class="wrap center">
+      <h2>How it works</h2>
+      <p class="lead">Three easy steps. Then play again and again.</p>
+      <ol class="steps">
+        <li class="card">
+          <span class="num">1</span><div class="ico"><Art name="print" /></div><h3>Print</h3>
+          <p>Download the PDF and print at "Actual size" on card stock. US Letter or A4.</p>
+        </li>
+        <li class="card">
+          <span class="num">2</span><div class="ico"><Art name="laminate" /></div><h3>Laminate</h3>
+          <p>Laminate the pages, cut out the pieces and add velcro dots. (No laminator? Clear contact paper works.)</p>
+        </li>
+        <li class="card">
+          <span class="num">3</span><div class="ico"><Art name="again" /></div><h3>Play again</h3>
+          <p>Stick, match, build, peel off and start over. Dry-erase markers wipe clean.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FEATURED BOOK -->
+  <section class="section confetti" id="shop">
+    <div class="wrap">
+      <div class="center"><span class="eyebrow">Our first book</span></div>
+      <div class="feature card" style="padding:26px">
+        <div>
+          <a class="cover" href={bookHref}>
+            <Image src={book.cover} widths={[480, 700, 1000]} sizes="(min-width: 1160px) 520px, (min-width: 900px) 45vw, 92vw" alt={book.coverAlt} loading="eager" />
+          </a>
+          <div class="previews">
+            {
+              book.featured.map((p) => (
+                <figure>
+                  <Image src={p.image} widths={[240, 400]} sizes="(min-width: 900px) 170px, 30vw" alt={p.alt} />
+                  <figcaption>{p.caption}</figcaption>
+                </figure>
+              ))
+            }
+          </div>
+        </div>
+        <div>
+          <h2 style="margin-bottom:.2em">{book.title} {book.titleAccent}</h2>
+          <p style="font-weight:600;margin-bottom:10px">{book.agesLong}</p>
+          <div class="price" aria-label="Price: 9 dollars or more">{book.price} <small>{book.priceNote}</small></div>
+          <ul class="ticks" style="margin-top:14px">
+            {book.highlights.map((h) => <li>{h}</li>)}
+          </ul>
+          <div class="btn-row">
+            <a class="btn primary" href={book.gumroadUrl}>Get the busy book</a>
+            <a class="btn" href={bookHref}>See inside</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS STRIP -->
+  <section class="section alt">
+    <div class="wrap center">
+      <h2>Skills kids practice</h2>
+      <p class="lead">Every page is tied to an early-learning skill.</p>
+      <ul class="skills">
+        {
+          skills.map((s) => (
+            <li>
+              <div class="tile" style={`background:${s.bg}`}><Art name={s.art} /></div>
+              {s.label}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- FREE SAMPLER SIGN-UP -->
+  <section class="section confetti" id="sampler">
+    <div class="wrap">
+      <div class="signup card">
+        <Image class="sampler-img" src={book.samplerCover} widths={[300, 600]} sizes="300px" alt={book.samplerCoverAlt} />
+        <div>
+          <div class="signup-intro">
+          <span class="eyebrow" style="background:#fff">Free</span>
+          <h2>Try 5 pages free</h2>
+          <p>The {book.samplerTitle}: {book.samplerPages}, plus their cut-out pieces.</p>
+          </div>
+          <SamplerForm book={book} source="home" id="home-sampler" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section alt" id="faq">
+    <div class="wrap">
+      <h2 class="center">Questions</h2>
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <!-- ABOUT (short) -->
+  <section class="section confetti" id="about">
+    <div class="wrap center" style="max-width:760px">
+      <h2>About Bibo Busy Books</h2>
+      <p class="lead">
+        We make printable busy books with our own cute art, one hands-on page at a time. Every page is checked before
+        it goes in a book.
+      </p>
+      <a class="btn" href={getPermalink('/about/')}>More about us</a>
+    </div>
+  </section>
+</Layout>

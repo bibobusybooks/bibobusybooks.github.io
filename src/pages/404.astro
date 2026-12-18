@@ -1,0 +1,26 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Art from '~/components/art/Art.astro';
+import { getHomePermalink, getPermalink } from '~/utils/permalinks';
+import { FEATURED_BOOK as book } from '~/data/books';
+
+const metadata = {
+  title: 'Page not found',
+  robots: { index: false, follow: true },
+};
+---
+
+<Layout metadata={metadata}>
+  <section class="confetti">
+    <div class="wrap notfound">
+      <div class="about-kids"><Art name="girl" /><Art name="boy" /></div>
+      <p class="big-n" aria-hidden="true">404</p>
+      <h1 style="font-size:clamp(1.8rem,4.5vw,2.6rem)">Oops! This page is missing.</h1>
+      <p class="lead">Maybe a piece fell off the velcro. Let's go back.</p>
+      <div class="btn-row">
+        <a class="btn primary" href={getHomePermalink()}>Go to the home page</a>
+        <a class="btn" href={getPermalink(`/books/${book.slug}/`)}>See the busy book</a>
+      </div>
+    </div>
+  </section>
+</Layout>

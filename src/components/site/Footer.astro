@@ -1,0 +1,15 @@
+---
+import { footerLinks } from '~/navigation';
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <div class="name">Bibo Busy Books</div>
+      <small>© {new Date().getFullYear()} Bibo Busy Books. Printable PDFs, our own art.</small>
+    </div>
+    <nav aria-label="Footer">
+      {footerLinks.map((l) => <a href={l.href}>{l.text}</a>)}
+    </nav>
+  </div>
+</footer>

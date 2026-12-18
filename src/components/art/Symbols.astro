@@ -1,0 +1,8 @@
+---
+// Hidden <symbol> library used by <Art /> through <use href="#girl"/> etc. Put once per page (Layout does it).
+import symbols from './symbols.svg.html?raw';
+---
+
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs set:html={symbols} />
+</svg>
