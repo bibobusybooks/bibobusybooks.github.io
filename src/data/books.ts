@@ -31,7 +31,7 @@ export interface Book {
   price: string; // "$9+"
   priceNote: string;
   priceUSD: number; // cart price in USD (Gumroad minimum)
-  pricePHP: number; // cart price in pesos for GCash / Maya / bank transfer (Boss approves)
+  pricePHP: number; // cart price in pesos for GCash / bank transfer (one QR Ph) (Boss approves)
   gumroadUrl: string; // real Gumroad URL after the Boss publishes the listing
   samplerUrl: string; // free Sampler on Gumroad
   samplerTitle: string;

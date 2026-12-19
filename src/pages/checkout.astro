@@ -1,7 +1,7 @@
 ---
 // Checkout: the buyer picks how to pay.
 // - Card / PayPal → Gumroad (one button per book; Gumroad sends the download).
-// - GCash / Maya / bank transfer → scan the Boss's QR, pay the peso total, send this form with the reference number.
+// - GCash / bank transfer (one QR Ph) → scan the Boss's QR, pay the peso total, send this form with the reference number.
 //   The order goes to the "orders" tab of the Sheet and the Boss gets an email; the Boss checks the payment and emails the files.
 import Layout from '~/layouts/PageLayout.astro';
 import { PAY_METHODS } from '~/data/payments';
@@ -10,7 +10,7 @@ import { getPermalink } from '~/utils/permalinks';
 
 const metadata = {
   title: 'Checkout',
-  description: 'Pay for your Bibo Busy Books by card, PayPal, GCash, Maya or bank transfer.',
+  description: 'Pay for your Bibo Busy Books by card, PayPal, GCash or bank transfer.',
   robots: { index: false, follow: false },
 };
 ---
@@ -58,9 +58,9 @@ const metadata = {
               {m.manual && m.qr && (
                 <div class="co-manual">
                   <figure class="co-qr">
-                    <img src={m.qr} alt={`${m.label} QR code for Bibo Busy Books`} width="260" height="260" loading="lazy" />
+                    <img src={m.qr} alt={`${m.label} QR code for Bibo Busy Books`} width="260" loading="lazy" />
                     <figcaption>
-                      Pay exactly <b class="co-php" /> to Bibo Busy Books.
+                      Pay exactly <b class="co-php" />. Keep the reference number from your app.
                     </figcaption>
                   </figure>
                 </div>
@@ -130,7 +130,7 @@ const metadata = {
       li.children[1].textContent = `${usd(all[s].usd)} · ${peso(all[s].php)}`;
       list.appendChild(li);
     });
-    document.getElementById('co-total')!.textContent = items.length ? `Total: ${usd(t.usd)} by card, or ${peso(t.php)} by GCash, Maya or bank` : '';
+    document.getElementById('co-total')!.textContent = items.length ? `Total: ${usd(t.usd)} by card, or ${peso(t.php)} by GCash or bank transfer` : '';
     document.getElementById('co-empty')!.hidden = items.length > 0;
     PAY.hidden = items.length === 0;
     document.querySelectorAll('.co-php').forEach((el) => (el.textContent = peso(t.php)));

@@ -110,7 +110,7 @@ function render() {
   });
   const t = totals(items);
   const tot = document.getElementById('cart-total');
-  if (tot) tot.textContent = items.length ? `${usd(t.usd)} (card) · ${peso(t.php)} (GCash, Maya, bank)` : '';
+  if (tot) tot.textContent = items.length ? `${usd(t.usd)} (card) · ${peso(t.php)} (GCash, bank)` : '';
   const go = document.getElementById('cart-checkout') as HTMLAnchorElement | null;
   if (go) go.hidden = !items.length;
 }
