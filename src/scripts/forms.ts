@@ -61,7 +61,9 @@ async function onSubmit(ev: SubmitEvent) {
     if (!showThanks(form)) setStatus(form, 'ok', form.dataset.okText || 'Thank you! Your message was sent.');
   } catch (err) {
     console.warn('Form error:', err);
-    setStatus(form, 'err', 'Sorry, that did not go through. Please check your email address and try again in a minute.');
+    // Show the server's own reason ("Too many tries…", "Please enter a valid email…") when it gave one.
+    const msg = err instanceof Error && err.message && !err.message.startsWith('HTTP') && !err.message.includes('fetch') ? err.message : '';
+    setStatus(form, 'err', msg || 'Sorry, that did not go through. Please check your internet and try again in a minute.');
   } finally {
     if (button) {
       button.disabled = false;
