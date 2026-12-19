@@ -1,0 +1,214 @@
+---
+// "Ask Bibo": a free FAQ chat bubble. No AI, no API key, no data sent anywhere.
+// It matches the visitor's words to ready answers below; anything it does not know goes to the contact page / Messenger.
+// To change an answer, edit the ANSWERS list in the script. Keep every answer true.
+---
+
+<div class="bibo-chat" id="bibo-chat">
+  <button class="bibo-chat-toggle" type="button" aria-expanded="false" aria-controls="bibo-chat-panel">
+    <span aria-hidden="true">💬</span><span class="label">Ask Bibo</span>
+  </button>
+  <section class="bibo-chat-panel" id="bibo-chat-panel" hidden aria-label="Ask Bibo chat">
+    <header>
+      <strong>Ask Bibo</strong>
+      <button class="bibo-chat-close" type="button" aria-label="Close chat">×</button>
+    </header>
+    <div class="bibo-chat-log" role="log" aria-live="polite"></div>
+    <div class="bibo-chat-chips"></div>
+    <form class="bibo-chat-form" autocomplete="off">
+      <label class="sr-only" for="bibo-chat-input">Type your question</label>
+      <input id="bibo-chat-input" type="text" maxlength="200" placeholder="Type a question…" />
+      <button type="submit">Send</button>
+    </form>
+    <p class="bibo-chat-note">Quick answers only. For anything else, <a href="/contact/">message us</a>.</p>
+  </section>
+</div>
+
+<script>
+  type Answer = { id: string; label: string; keys: string[]; text: string };
+
+  const MESSENGER = 'https://m.me/61597463095117';
+  const BOOK = '/books/kinder-ready/';
+  const SAMPLER = '/free-sampler/';
+
+  // Order matters only for ties. Keys are lowercase words or short phrases (English + some Filipino).
+  const ANSWERS: Answer[] = [
+    {
+      id: 'sampler', label: 'Free sampler',
+      keys: ['free', 'sampler', 'sample', 'libre', 'try', 'trial', 'demo'],
+      text: `Yes! Get 5 free pages (with cut-outs) of Kinder Ready. Enter your email on the <a href="${SAMPLER}">free sampler page</a>, then grab the free download on our Gumroad page.`,
+    },
+    {
+      id: 'books', label: 'Which books?',
+      keys: ['products', 'what do you sell', 'kinder ready', 'catalog', 'anong meron', 'which books', 'what books', 'other books', 'new books', 'your books'],
+      text: `Our first book is <a href="${BOOK}">Kinder Ready</a> for ages 5–6: 20 hands-on pages (letters, sounds, CVC words, numbers, ten-frames, cutting, feelings). More books are coming, starting with a Dino busy book for ages 3–4.`,
+    },
+    {
+      id: 'price', label: 'Price',
+      keys: ['price', 'cost', 'how much', 'magkano', 'presyo', 'dollar', 'usd', '$'],
+      text: `Kinder Ready is pay-what-you-want from $9 (USD) on Gumroad. The free 5-page sampler costs nothing. Lower-priced mini books for the Philippines are coming soon.`,
+    },
+    {
+      id: 'ph', label: 'Philippines / GCash',
+      keys: ['gcash', 'peso', 'php', '₱', 'philippines', 'pinoy', 'pilipinas', 'maya', 'paymaya', 'bayad', 'pambayad', 'cod'],
+      text: `Salamat! Right now checkout is on Gumroad (card or PayPal, charged in USD). Peso-priced mini books with GCash are coming soon. Want to be told when they're ready? <a href="${MESSENGER}" target="_blank" rel="noopener">Message us on Messenger</a>.`,
+    },
+    {
+      id: 'pay', label: 'How to pay',
+      keys: ['pay', 'payment', 'card', 'paypal', 'checkout', 'buy', 'order', 'purchase', 'bili', 'bumili'],
+      text: `Click "Get the busy book" on the <a href="${BOOK}">book page</a>. Checkout is on Gumroad with a card or PayPal. Your download link shows right after you pay and is also emailed to you.`,
+    },
+    {
+      id: 'download', label: 'Download',
+      keys: ['download', 'file', 'zip', 'pdf', 'email', 'link', 'receive', 'deliver', 'ship', 'shipping', 'mail', 'physical'],
+      text: `It's a digital download only, nothing is shipped. You get a ZIP with the PDF in US Letter and A4 (landscape). The link is on the Gumroad receipt and in your email. Can't find it? Check spam, or <a href="/contact/">message us</a>.`,
+    },
+    {
+      id: 'print', label: 'Printing tips',
+      keys: ['print', 'printer', 'paper', 'a4', 'letter', 'size', 'laminate', 'velcro', 'card stock', 'cardstock', 'supplies', 'need'],
+      text: `Print at "Actual size" (100%) on US Letter or A4, landscape. Card stock works best. Then laminate (or use clear contact paper) and add velcro dots so pieces can be used again and again.`,
+    },
+    {
+      id: 'age', label: 'What age?',
+      keys: ['age', 'ages', 'old', 'years', 'toddler', 'preschool', 'kinder', 'kindergarten', 'grade', 'edad'],
+      text: `Kinder Ready is for ages 5–6 (getting ready for kindergarten). A Dino book for ages 3–4 is in the works.`,
+    },
+    {
+      id: 'safety', label: 'Is it safe?',
+      keys: ['safe', 'safety', 'choking', 'small pieces', 'scissors', 'cut', 'cutting', 'supervision'],
+      text: `Please supervise. Small pieces and velcro dots are a choking risk for children under 3. An adult cuts (or watches all cutting) and handles the laminator and velcro.`,
+    },
+    {
+      id: 'refund', label: 'Refunds',
+      keys: ['refund', 'return', 'money back', 'cancel', 'wrong', 'broken', 'missing', 'error', 'problem', 'issue', 'not open'],
+      text: `Because it's a digital file, all sales are final. But if a file won't open or something is missing, <a href="/contact/">message us</a> and we'll fix it.`,
+    },
+    {
+      id: 'classroom', label: 'Classroom use',
+      keys: ['classroom', 'teacher', 'school', 'students', 'class', 'share', 'license', 'commercial', 'resell', 'sell'],
+      text: `Yes: one home or one classroom (one teacher). Print as many copies as you need for your own kids or class. Please don't share, upload, resell or give away the files.`,
+    },
+    {
+      id: 'contact', label: 'Talk to a person',
+      keys: ['contact', 'human', 'person', 'talk', 'message', 'messenger', 'facebook', 'fb', 'help', 'support', 'tao', 'kausap'],
+      text: `Happy to help! Use the <a href="/contact/">contact form</a> or <a href="${MESSENGER}" target="_blank" rel="noopener">message us on Messenger</a>. We'll reply as soon as we can.`,
+    },
+  ];
+
+  const GREETING = `Hi! I'm Bibo 👋 I can answer quick questions about our printable busy books. Tap a topic or type a question.`;
+  const FALLBACK = `Sorry, I don't know that one yet. Please use the <a href="/contact/">contact form</a> or <a href="${MESSENGER}" target="_blank" rel="noopener">message us on Messenger</a> and a real person will reply.`;
+  const CHIPS = ['sampler', 'books', 'price', 'ph', 'download', 'contact'];
+
+  function bestAnswer(q: string): Answer | null {
+    const text = ` ${q.toLowerCase().replace(/[^\p{L}\p{N}$₱ ]/gu, ' ').replace(/\s+/g, ' ')} `;
+    let best: Answer | null = null;
+    let bestScore = 0;
+    for (const a of ANSWERS) {
+      let score = 0;
+      for (const k of a.keys) {
+        const needle = k === '$' || k === '₱' ? k : ` ${k} `;
+        if (text.includes(needle)) score += k.includes(' ') ? 2 : 1;
+      }
+      if (score > bestScore) { best = a; bestScore = score; }
+    }
+    // Asking about a book/theme we do not have (e.g. "unicorn books") should go to a person, not get a wrong answer.
+    const known = /(kinder|dino|sampler|free|libre)/.test(text);
+    if (best && best.id === 'books' && !known && !/ (which|what|other|new|your) books /.test(text)) return null;
+    return best;
+  }
+
+  function init() {
+    const root = document.getElementById('bibo-chat');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = '1';
+    const toggle = root.querySelector<HTMLButtonElement>('.bibo-chat-toggle')!;
+    const panel = root.querySelector<HTMLElement>('.bibo-chat-panel')!;
+    const close = root.querySelector<HTMLButtonElement>('.bibo-chat-close')!;
+    const log = root.querySelector<HTMLElement>('.bibo-chat-log')!;
+    const chips = root.querySelector<HTMLElement>('.bibo-chat-chips')!;
+    const form = root.querySelector<HTMLFormElement>('.bibo-chat-form')!;
+    const input = root.querySelector<HTMLInputElement>('#bibo-chat-input')!;
+
+    const add = (who: 'bot' | 'me', html: string) => {
+      const p = document.createElement('p');
+      p.className = `msg ${who}`;
+      if (who === 'me') p.textContent = html; else p.innerHTML = html;
+      log.appendChild(p);
+      log.scrollTop = log.scrollHeight;
+    };
+    const reply = (html: string) => setTimeout(() => add('bot', html), 250);
+
+    CHIPS.forEach((id) => {
+      const a = ANSWERS.find((x) => x.id === id)!;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = a.label;
+      b.addEventListener('click', () => { add('me', a.label); reply(a.text); });
+      chips.appendChild(b);
+    });
+
+    const open = (on: boolean) => {
+      panel.hidden = !on;
+      toggle.setAttribute('aria-expanded', String(on));
+      root.classList.toggle('open', on);
+      if (on) {
+        if (!log.childElementCount) add('bot', GREETING);
+        input.focus();
+      } else toggle.focus();
+    };
+    toggle.addEventListener('click', () => open(panel.hidden));
+    close.addEventListener('click', () => open(false));
+    root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) open(false); });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = input.value.trim();
+      if (!q) return;
+      add('me', q);
+      input.value = '';
+      const a = bestAnswer(q);
+      reply(a ? a.text : FALLBACK);
+    });
+  }
+
+  init();
+  document.addEventListener('astro:page-load', init);
+</script>
+
+<style is:global>
+  .bibo-chat { position: fixed; right: 18px; bottom: 18px; z-index: 60; font-family: var(--font); }
+  .bibo-chat-toggle {
+    display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 10px 20px;
+    border: var(--outline); border-radius: 99px; background: var(--coral); color: var(--navy);
+    font: 700 1rem/1 var(--font); box-shadow: var(--shadow); cursor: pointer;
+  }
+  .bibo-chat-toggle:hover { transform: translateY(-1px); }
+  .bibo-chat.open .bibo-chat-toggle { display: none; }
+  .bibo-chat-panel {
+    width: min(360px, calc(100vw - 24px)); max-height: min(560px, calc(100vh - 40px));
+    display: flex; flex-direction: column; background: var(--paper);
+    border: var(--outline); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
+  }
+  .bibo-chat-panel[hidden] { display: none; }
+  .bibo-chat-panel header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 14px; background: var(--butter); border-bottom: 2px solid var(--ink); color: var(--navy);
+  }
+  .bibo-chat-close { border: 0; background: none; font-size: 1.6rem; line-height: 1; cursor: pointer; color: var(--navy); min-width: 36px; min-height: 36px; }
+  .bibo-chat-log { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; min-height: 160px; }
+  .bibo-chat-log .msg { margin: 0; padding: 9px 12px; border-radius: 16px; max-width: 88%; line-height: 1.4; font-size: .95rem; }
+  .bibo-chat-log .bot { background: var(--cream); border: 2px solid var(--ink); align-self: flex-start; }
+  .bibo-chat-log .me { background: var(--sky); border: 2px solid var(--ink); align-self: flex-end; }
+  .bibo-chat-log a { color: var(--navy); font-weight: 700; }
+  .bibo-chat-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 10px; }
+  .bibo-chat-chips button {
+    border: 2px solid var(--ink); border-radius: 99px; background: var(--mint); color: var(--navy);
+    font: 600 .85rem/1 var(--font); padding: 8px 12px; cursor: pointer; min-height: 34px;
+  }
+  .bibo-chat-form { display: flex; gap: 6px; padding: 10px 12px; border-top: 2px solid var(--ink); }
+  .bibo-chat-form input { flex: 1; min-width: 0; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 12px; font: 1rem var(--font); }
+  .bibo-chat-form button { border: 2px solid var(--ink); border-radius: 12px; background: var(--coral); color: var(--navy); font: 700 .95rem var(--font); padding: 0 14px; cursor: pointer; }
+  .bibo-chat-note { margin: 0; padding: 0 12px 10px; font-size: .78rem; color: var(--muted); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 420px) { .bibo-chat { right: 10px; bottom: 10px; } .bibo-chat-toggle .label { display: none; } }
+</style>
