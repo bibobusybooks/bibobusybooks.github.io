@@ -1,9 +1,9 @@
 # Bibo Busy Books: site settings (AstroWind config format).
-# GitHub Pages project site: https://migsbaldemor-max.github.io/bibo-busy-books/
+# GitHub Pages organization site: https://bibobusybooks.github.io/
 site:
   name: Bibo Busy Books
-  site: 'https://migsbaldemor-max.github.io'
-  base: '/bibo-busy-books'
+  site: 'https://bibobusybooks.github.io'
+  base: '/'
   trailingSlash: true
 
   googleSiteVerificationId: null

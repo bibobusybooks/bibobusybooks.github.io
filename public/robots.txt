@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://migsbaldemor-max.github.io/bibo-busy-books/sitemap-index.xml
+Sitemap: https://bibobusybooks.github.io/sitemap-index.xml

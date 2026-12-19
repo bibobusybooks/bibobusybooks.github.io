@@ -1,7 +1,7 @@
 # Bibo Busy Books — website (Astro)
 
 The shop website for Bibo Busy Books: printable, reusable busy books for kids.
-Live address (after the Boss publishes): https://migsbaldemor-max.github.io/bibo-busy-books/
+Live address (after the Boss publishes): https://bibobusybooks.github.io/
 
 How to run, edit and deploy: see `../README.md` (website/README.md).
 

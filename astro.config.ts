@@ -16,7 +16,7 @@ import { readingTimeRemarkPlugin, responsiveTablesRehypePlugin } from './src/uti
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-// `site`, `base` (/bibo-busy-books) and `trailingSlash` come from src/config.yaml through the astrowind integration.
+// `site`, `base` (/) and `trailingSlash` come from src/config.yaml through the astrowind integration.
 // Font: Poppins (OFL), self-hosted with @fontsource/poppins, imported in src/layouts/Layout.astro.
 export default defineConfig({
   output: 'static',

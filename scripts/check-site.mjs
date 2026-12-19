@@ -1,4 +1,4 @@
-// Checks the built site (dist/) the way GitHub Pages serves it, under the /bibo-busy-books/ base path.
+// Checks the built site (dist/) the way GitHub Pages serves it, at the site root (bibobusybooks.github.io).
 //   node scripts/check-site.mjs            -> link check + screenshots (website/screenshots/*.png)
 //   node scripts/check-site.mjs --links    -> link check only
 // Plain Node (22+), no extra packages. Screenshots use headless Chrome with its own profile in %TEMP%.
@@ -12,7 +12,7 @@ import { tmpdir } from 'node:os';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const DIST = join(HERE, '..', 'dist');
 const SHOTS = join(HERE, '..', '..', 'screenshots');
-const BASE = '/bibo-busy-books';
+const BASE = '';
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.woff': 'font/woff', '.xml': 'application/xml', '.txt': 'text/plain', '.json': 'application/json' };
 
