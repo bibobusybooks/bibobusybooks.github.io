@@ -30,6 +30,8 @@ export interface Book {
   agesLong: string;
   price: string; // "$9+"
   priceNote: string;
+  priceUSD: number; // cart price in USD (Gumroad minimum)
+  pricePHP: number; // cart price in pesos for GCash / Maya / bank transfer (Boss approves)
   gumroadUrl: string; // real Gumroad URL after the Boss publishes the listing
   samplerUrl: string; // free Sampler on Gumroad
   samplerTitle: string;
@@ -76,6 +78,8 @@ export const BOOKS: Book[] = [
     agesLong: 'Ages 5–6 (pre-K to kindergarten)',
     price: '$9+',
     priceNote: 'pay what you want',
+    priceUSD: 9,
+    pricePHP: 299, // Boss approved 2026-12-19
     gumroadUrl: 'https://migsbaldemore.gumroad.com/l/kinder-ready-busy-book',
     samplerUrl: 'https://migsbaldemore.gumroad.com/l/kinder-ready-sampler',
     samplerTitle: 'Kinder Ready Sampler',

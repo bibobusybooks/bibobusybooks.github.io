@@ -105,7 +105,7 @@ const skills = [
             {book.highlights.map((h) => <li>{h}</li>)}
           </ul>
           <div class="btn-row">
-            <a class="btn primary" href={book.gumroadUrl}>Get the busy book</a>
+            <button type="button" class="btn primary" data-add-to-cart={book.slug} data-label="Add to cart">Add to cart</button>
             <a class="btn" href={bookHref}>See inside</a>
           </div>
         </div>

@@ -1,0 +1,66 @@
+---
+// Cart drawer (opens from the header cart icon or any "Add to cart" button). Logic: src/scripts/cart.ts
+import { BOOKS } from '~/data/books';
+import { PUBLIC_FORMS_URL } from '~/config';
+import { getPermalink } from '~/utils/permalinks';
+
+const productsJson = JSON.stringify(
+  BOOKS.map((b) => ({
+    slug: b.slug,
+    title: `${b.title} ${b.titleAccent}`,
+    usd: b.priceUSD,
+    php: b.pricePHP,
+    gumroad: b.gumroadUrl,
+    href: getPermalink(`/books/${b.slug}/`),
+  }))
+);
+---
+
+<script id="bibo-products" type="application/json" data-forms-url={PUBLIC_FORMS_URL} set:html={productsJson} />
+
+<div id="cart-drawer" class="cart-drawer" hidden>
+  <div class="cart-backdrop" data-cart-close></div>
+  <section class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <header>
+      <h2 id="cart-title">Your cart</h2>
+      <button class="cart-close" type="button" data-cart-close aria-label="Close cart">×</button>
+    </header>
+    <ul id="cart-items" class="cart-items"></ul>
+    <p id="cart-total" class="cart-total"></p>
+    <a id="cart-checkout" class="btn primary" href={getPermalink('/checkout/')} hidden>Checkout</a>
+    <p class="cart-pay">Pay by card, PayPal, GCash, Maya or bank transfer. Digital download, nothing is shipped.</p>
+    <button type="button" class="cart-keep" data-cart-close>Keep shopping</button>
+  </section>
+</div>
+
+<script>
+  import { initCart } from '~/scripts/cart';
+  initCart();
+</script>
+
+<style is:global>
+  .cart-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 48px; min-height: 48px;
+    border: 2px solid var(--ink); border-radius: 99px; background: var(--butter); color: var(--navy); cursor: pointer; font-size: 1.25rem; margin-left: 6px; }
+  .cart-btn .count { position: absolute; top: -6px; right: -6px; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 99px;
+    background: var(--coral); border: 2px solid var(--ink); font: 700 .8rem/18px var(--font); color: var(--navy); }
+  .cart-btn .count[hidden] { display: none; }
+  .cart-drawer[hidden] { display: none; }
+  .cart-drawer { position: fixed; inset: 0; z-index: 80; }
+  .cart-backdrop { position: absolute; inset: 0; background: rgba(46, 58, 107, .35); }
+  .cart-panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(400px, 100vw); background: var(--paper); border-left: var(--outline);
+    padding: 18px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; font-family: var(--font); }
+  .cart-panel header { display: flex; justify-content: space-between; align-items: center; }
+  .cart-panel h2 { margin: 0; }
+  .cart-close { border: 0; background: none; font-size: 2rem; line-height: 1; cursor: pointer; color: var(--navy); min-width: 44px; min-height: 44px; }
+  .cart-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .cart-items li { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; padding: 12px; border: 2px solid var(--ink); border-radius: var(--radius-sm); background: var(--cream); }
+  .cart-items li a { font-weight: 700; color: var(--navy); grid-column: 1 / -1; }
+  .cart-items li .pr { color: var(--muted); font-size: .95rem; }
+  .cart-items li button { border: 0; background: none; color: var(--coral-ink); font: 600 .9rem var(--font); cursor: pointer; text-decoration: underline; min-height: 36px; }
+  .cart-items .empty { display: block; color: var(--muted); }
+  .cart-total { font-weight: 700; color: var(--navy); margin: 0; }
+  .cart-pay { font-size: .88rem; color: var(--muted); margin: 0; }
+  .cart-keep { border: 0; background: none; color: var(--navy); font: 600 .95rem var(--font); text-decoration: underline; cursor: pointer; min-height: 40px; }
+  html.cart-open { overflow: hidden; }
+  [data-add-to-cart].in-cart { background: var(--mint); }
+</style>

@@ -202,6 +202,7 @@ p { margin: 0 0 1em; }
 .buy .btn { width: 100%; }
 .buy .after { font-size: .92rem; margin: 12px 0 0; text-align: center; }
 .buy .free-link { display: block; text-align: center; margin-top: 14px; font-weight: 700; min-height: 44px; line-height: 44px; }
+.buy .buy-now { display: block; text-align: center; margin-top: 10px; font-size: .92rem; font-weight: 600; min-height: 40px; line-height: 40px; color: var(--navy); }
 @media (min-width: 940px) {
   .book-top { grid-template-columns: 1.25fr .75fr; gap: 44px; padding-top: 18px; }
   .buy { position: sticky; top: 100px; }

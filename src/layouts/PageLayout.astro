@@ -3,6 +3,8 @@ import Layout from '~/layouts/Layout.astro';
 import Header from '~/components/site/Header.astro';
 import Footer from '~/components/site/Footer.astro';
 import ChatBot from '~/components/site/ChatBot.astro';
+import CartDrawer from '~/components/site/CartDrawer.astro';
+import ActivityBar from '~/components/site/ActivityBar.astro';
 
 import type { MetaData } from '~/types';
 
@@ -16,11 +18,13 @@ const { metadata } = Astro.props;
 <Layout metadata={metadata}>
   <slot name="head" slot="head" />
   <a class="skip" href="#main">Skip to content</a>
+  <ActivityBar />
   <Header />
   <main id="main">
     <slot />
   </main>
   <Footer />
   <ChatBot />
+  <CartDrawer />
   <slot name="after" />
 </Layout>

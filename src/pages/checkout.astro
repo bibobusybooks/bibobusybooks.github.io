@@ -1,0 +1,200 @@
+---
+// Checkout: the buyer picks how to pay.
+// - Card / PayPal → Gumroad (one button per book; Gumroad sends the download).
+// - GCash / Maya / bank transfer → scan the Boss's QR, pay the peso total, send this form with the reference number.
+//   The order goes to the "orders" tab of the Sheet and the Boss gets an email; the Boss checks the payment and emails the files.
+import Layout from '~/layouts/PageLayout.astro';
+import { PAY_METHODS } from '~/data/payments';
+import { PUBLIC_FORMS_URL } from '~/config';
+import { getPermalink } from '~/utils/permalinks';
+
+const metadata = {
+  title: 'Checkout',
+  description: 'Pay for your Bibo Busy Books by card, PayPal, GCash, Maya or bank transfer.',
+  robots: { index: false, follow: false },
+};
+---
+
+<Layout metadata={metadata}>
+  <section class="section">
+    <div class="wrap checkout">
+      <h1 style="font-size:clamp(2rem,5vw,2.8rem)">Checkout</h1>
+
+      <div class="card co-summary">
+        <h2>Your order</h2>
+        <ul id="co-items" class="co-items"></ul>
+        <p class="co-total" id="co-total"></p>
+        <p class="co-empty" id="co-empty" hidden>
+          Your cart is empty. <a href={getPermalink('/')}>See our busy books</a>.
+        </p>
+      </div>
+
+      <div class="card co-pay" id="co-pay">
+        <h2>How do you want to pay?</h2>
+        <div class="co-methods" role="radiogroup" aria-label="Payment method">
+          {
+            PAY_METHODS.map((m, i) => (
+              <label class="co-method">
+                <input type="radio" name="paymethod" value={m.id} checked={i === 0} />
+                <span>
+                  <b>{m.label}</b>
+                  {m.manual && !m.qr && <em class="soon">coming soon</em>}
+                </span>
+              </label>
+            ))
+          }
+        </div>
+
+        {
+          PAY_METHODS.map((m) => (
+            <div class="co-panel" data-panel={m.id} hidden={m.id !== 'card'}>
+              {(!m.manual || m.qr) && <p>{m.note}</p>}
+              {m.id === 'card' && (
+                <div>
+                  <ul id="co-gumroad" class="co-gumroad" />
+                  <p class="fine">Pay-what-you-want books: the price shown is the minimum. Gumroad emails you the download link.</p>
+                </div>
+              )}
+              {m.manual && m.qr && (
+                <div class="co-manual">
+                  <figure class="co-qr">
+                    <img src={m.qr} alt={`${m.label} QR code for Bibo Busy Books`} width="260" height="260" loading="lazy" />
+                    <figcaption>
+                      Pay exactly <b class="co-php" /> to Bibo Busy Books.
+                    </figcaption>
+                  </figure>
+                </div>
+              )}
+              {m.manual && !m.qr && (
+                <p class="co-soon">
+                  {m.label} payments are coming soon. For now, pay by card or PayPal, or{' '}
+                  <a href={getPermalink('/contact/')}>message us</a> and we will help you.
+                </p>
+              )}
+            </div>
+          ))
+        }
+
+        <form
+          id="co-form"
+          class="form co-form"
+          method="post"
+          action={PUBLIC_FORMS_URL}
+          data-forms-url={PUBLIC_FORMS_URL}
+          data-ok-text="Thank you! We got your order. We will check your payment and email your files, usually within the day."
+          hidden
+        >
+          <h3>After you pay, send us your order</h3>
+          <input type="hidden" name="type" value="order" />
+          <input type="hidden" name="method" value="" />
+          <input type="hidden" name="items" value="" />
+          <input type="hidden" name="total_php" value="" />
+          <label class="field">Your name <input type="text" name="name" autocomplete="name" required maxlength="100" /></label>
+          <label class="field"
+            >Email (we send the files here)
+            <input type="email" name="email" autocomplete="email" required maxlength="200" placeholder="you@example.com" /></label
+          >
+          <label class="field"
+            >Reference number of your payment
+            <input type="text" name="reference" required maxlength="60" inputmode="numeric" placeholder="e.g. 1234 567 890123" /></label
+          >
+          <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+          <p class="fine">
+            We only use your details for this order. See our <a href={getPermalink('/privacy/')}>Privacy page</a>.
+          </p>
+          <button type="submit" class="btn primary">Send my order</button>
+          <p class="form-status" hidden></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import '~/scripts/forms';
+  import { getCart, products, totals, peso, usd, track, clearCart } from '~/scripts/cart';
+
+  const PAY = document.getElementById('co-pay')!;
+  const form = document.getElementById('co-form') as HTMLFormElement;
+
+  function draw() {
+    const items = getCart();
+    const all = products();
+    const t = totals(items);
+    const list = document.getElementById('co-items')!;
+    list.innerHTML = '';
+    items.forEach((s) => {
+      const li = document.createElement('li');
+      li.innerHTML = '<span></span><span class="pr"></span>';
+      li.children[0].textContent = all[s].title;
+      li.children[1].textContent = `${usd(all[s].usd)} · ${peso(all[s].php)}`;
+      list.appendChild(li);
+    });
+    document.getElementById('co-total')!.textContent = items.length ? `Total: ${usd(t.usd)} by card, or ${peso(t.php)} by GCash, Maya or bank` : '';
+    document.getElementById('co-empty')!.hidden = items.length > 0;
+    PAY.hidden = items.length === 0;
+    document.querySelectorAll('.co-php').forEach((el) => (el.textContent = peso(t.php)));
+
+    const g = document.getElementById('co-gumroad')!;
+    g.innerHTML = '';
+    items.forEach((s) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.className = 'btn primary';
+      a.href = all[s].gumroad + (all[s].gumroad.includes('?') ? '&' : '?') + 'wanted=true';
+      a.textContent = items.length > 1 ? `Pay for ${all[s].title} (${usd(all[s].usd)})` : `Pay ${usd(all[s].usd)} on Gumroad`;
+      a.addEventListener('click', () => track('checkout_gumroad', s));
+      li.appendChild(a);
+      g.appendChild(li);
+    });
+
+    (form.elements.namedItem('items') as HTMLInputElement).value = items.map((s) => all[s].title).join(', ');
+    (form.elements.namedItem('total_php') as HTMLInputElement).value = String(t.php);
+  }
+
+  function pick(id: string) {
+    document.querySelectorAll<HTMLElement>('.co-panel').forEach((p) => (p.hidden = p.dataset.panel !== id));
+    const panel = document.querySelector<HTMLElement>(`.co-panel[data-panel="${id}"]`);
+    const manualReady = !!panel?.querySelector('.co-qr');
+    form.hidden = !manualReady;
+    (form.elements.namedItem('method') as HTMLInputElement).value = id;
+  }
+
+  document.querySelectorAll<HTMLInputElement>('input[name=paymethod]').forEach((r) =>
+    r.addEventListener('change', () => {
+      pick(r.value);
+      track('pay_method', r.value);
+    })
+  );
+  form.addEventListener('bibo:form-ok', () => {
+    track('order_sent', (form.elements.namedItem('method') as HTMLInputElement).value);
+    clearCart();
+    draw();
+    PAY.hidden = false; // keep the thank-you message visible
+    document.querySelectorAll<HTMLElement>('.co-methods, .co-panel').forEach((el) => (el.hidden = true));
+  });
+  document.addEventListener('bibo:cart', draw);
+
+  draw();
+  pick('card');
+  if (getCart().length) track('checkout_start');
+</script>
+
+<style>
+  .checkout { max-width: 760px; display: grid; gap: 20px; }
+  .co-items { list-style: none; padding: 0; margin: 0 0 10px; display: grid; gap: 8px; }
+  .co-items :global(li) { display: flex; justify-content: space-between; gap: 10px; font-weight: 600; }
+  .co-items :global(.pr) { color: var(--muted); font-weight: 500; white-space: nowrap; }
+  .co-total { font-weight: 700; color: var(--navy); margin: 0; }
+  .co-methods { display: grid; gap: 10px; margin: 6px 0 16px; }
+  .co-method { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 2px solid var(--ink); border-radius: var(--radius-sm); cursor: pointer; background: var(--cream); }
+  .co-method:has(input:checked) { background: var(--butter); }
+  .co-method input { width: 20px; height: 20px; accent-color: var(--navy); }
+  .soon { font-style: normal; font-size: .8rem; margin-left: 8px; padding: 2px 8px; border-radius: 99px; border: 1.5px solid var(--ink); background: var(--paper); }
+  .co-gumroad { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 10px; }
+  .co-qr { margin: 10px 0; text-align: center; }
+  .co-qr img { display: block; margin: 0 auto 8px; max-width: 260px; height: auto; border: 2px solid var(--ink); border-radius: var(--radius-sm); }
+  .co-soon { padding: 12px 14px; border-radius: var(--radius-sm); background: var(--cream-2); }
+  .co-form { margin-top: 10px; }
+  .co-form h3 { margin: 0; }
+</style>

@@ -78,8 +78,9 @@ const productSchema = {
           <p style="margin-bottom:6px">{book.description}</p>
           <ul class="meta">{book.meta.map((m) => <li>{m}</li>)}</ul>
           <div class="price" aria-label="Price: 9 dollars or more">{book.price} <small>{book.priceNote}</small></div>
-          <p class="fine" style="margin:4px 0 16px">Checkout and download on Gumroad.</p>
-          <a class="btn primary big" href={book.gumroadUrl}>Get the busy book</a>
+          <p class="fine" style="margin:4px 0 16px">Pay by card, PayPal, GCash, Maya or bank transfer. <b>{`₱${book.pricePHP}`}</b> in the Philippines.</p>
+          <button type="button" class="btn primary big" data-add-to-cart={book.slug} data-label="Add to cart">Add to cart</button>
+          <a class="buy-now" href={book.gumroadUrl}>or buy now with card / PayPal on Gumroad →</a>
           <p class="after">Digital download. Nothing is shipped.</p>
           <a class="free-link" href={samplerHref}>Try 5 pages free first →</a>
         </aside>
@@ -189,7 +190,7 @@ const productSchema = {
   </section>
 
   <div class="buybar" slot="after">
-    <span class="p">{book.price}</span><a class="btn primary" href={book.gumroadUrl}>Get the busy book</a>
+    <span class="p">{book.price}</span><button type="button" class="btn primary" data-add-to-cart={book.slug} data-label="Add to cart">Add to cart</button>
   </div>
 </Layout>
 

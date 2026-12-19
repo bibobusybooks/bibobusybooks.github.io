@@ -58,6 +58,7 @@ async function onSubmit(ev: SubmitEvent) {
     const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
     if (!res.ok || !json.ok) throw new Error(json.error || `HTTP ${res.status}`);
     form.reset();
+    form.dispatchEvent(new CustomEvent('bibo:form-ok', { bubbles: true }));
     if (!showThanks(form)) setStatus(form, 'ok', form.dataset.okText || 'Thank you! Your message was sent.');
   } catch (err) {
     console.warn('Form error:', err);

@@ -1,0 +1,56 @@
+---
+// Public counter bar: REAL numbers from the last 7 days (Apps Script ?action=stats). No names, no emails.
+// A number only shows when it is 3 or more, so the bar never says "0 parents". Hidden if the stats are not reachable.
+import { PUBLIC_FORMS_URL } from '~/config';
+---
+
+<div class="activity-bar" id="activity-bar" data-forms-url={PUBLIC_FORMS_URL} hidden>
+  <p class="wrap"><span class="txt"></span></p>
+  <button type="button" class="ab-close" aria-label="Hide this bar">×</button>
+</div>
+
+<script>
+  const MIN = 3;
+  const bar = document.getElementById('activity-bar');
+  const url = bar?.dataset.formsUrl || '';
+  type Week = { add_to_cart?: number; samplers?: number; sales?: number };
+
+  function show(w: Week) {
+    if (!bar) return;
+    const parts: string[] = [];
+    if ((w.sales || 0) >= MIN) parts.push(`📚 ${w.sales} busy books sold this week`);
+    if ((w.add_to_cart || 0) >= MIN) parts.push(`🛒 ${w.add_to_cart} parents added a busy book to their cart this week`);
+    if ((w.samplers || 0) >= MIN) parts.push(`🎁 ${w.samplers} families got the free sampler this week`);
+    if (!parts.length) return;
+    bar.querySelector('.txt')!.textContent = parts.join('  ·  ');
+    bar.hidden = false;
+  }
+
+  async function load() {
+    if (!bar || !/^https:\/\//.test(url) || sessionStorage.getItem('bibo-ab-hide')) return;
+    const cached = sessionStorage.getItem('bibo-ab');
+    if (cached) return show(JSON.parse(cached));
+    try {
+      const res = await fetch(url + '?action=stats');
+      const j = (await res.json()) as { ok?: boolean; week?: Week };
+      if (j.ok && j.week) {
+        sessionStorage.setItem('bibo-ab', JSON.stringify(j.week));
+        show(j.week);
+      }
+    } catch {
+      /* no bar if stats are not reachable */
+    }
+  }
+  bar?.querySelector('.ab-close')?.addEventListener('click', () => {
+    bar.hidden = true;
+    sessionStorage.setItem('bibo-ab-hide', '1');
+  });
+  load();
+</script>
+
+<style>
+  .activity-bar { position: relative; background: var(--navy); color: #fff; font: 600 .92rem/1.35 var(--font); }
+  .activity-bar[hidden] { display: none; }
+  .activity-bar p { margin: 0; padding: 8px 48px 8px 16px; text-align: center; }
+  .ab-close { position: absolute; top: 50%; right: 8px; transform: translateY(-50%); border: 0; background: none; color: #fff; font-size: 1.4rem; cursor: pointer; min-width: 40px; min-height: 40px; }
+</style>
