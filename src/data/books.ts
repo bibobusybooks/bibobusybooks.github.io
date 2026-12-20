@@ -13,6 +13,21 @@ import krP09 from '~/assets/images/books/kinder-ready/kr-p09.webp';
 import krP14 from '~/assets/images/books/kinder-ready/kr-p14.webp';
 import krP17 from '~/assets/images/books/kinder-ready/kr-p17.webp';
 import krP20 from '~/assets/images/books/kinder-ready/kr-p20.webp';
+import dnCover from '~/assets/images/books/dino-3-4/dino-cover.webp';
+import dnCoverSquare from '~/assets/images/books/dino-3-4/dino-cover-square.webp';
+import dnMiniCover from '~/assets/images/books/dino-3-4/dino-mini-cover.webp';
+import dnMiniCoverSquare from '~/assets/images/books/dino-3-4/dino-mini-cover-square.webp';
+import dnInside from '~/assets/images/books/dino-3-4/dino-whats-inside.webp';
+import dnMiniInside from '~/assets/images/books/dino-3-4/dino-mini-inside.webp';
+import dnCutouts from '~/assets/images/books/dino-3-4/dino-cutouts.webp';
+import dnP01 from '~/assets/images/books/dino-3-4/dino-p01.webp';
+import dnP06 from '~/assets/images/books/dino-3-4/dino-p06.webp';
+import dnP07 from '~/assets/images/books/dino-3-4/dino-p07.webp';
+import dnP08 from '~/assets/images/books/dino-3-4/dino-p08.webp';
+import dnP10 from '~/assets/images/books/dino-3-4/dino-p10.webp';
+import dnP11 from '~/assets/images/books/dino-3-4/dino-p11.webp';
+import dnP15 from '~/assets/images/books/dino-3-4/dino-p15.webp';
+import dnP16 from '~/assets/images/books/dino-3-4/dino-p16.webp';
 
 export interface Preview {
   image: ImageMetadata;
@@ -33,14 +48,15 @@ export interface Book {
   priceUSD: number; // cart price in USD (Gumroad minimum)
   pricePHP: number; // cart price in pesos for GCash / bank transfer (one QR Ph) (Boss approves)
   gumroadUrl: string; // real Gumroad URL after the Boss publishes the listing
-  samplerUrl: string; // free Sampler on Gumroad
-  samplerTitle: string;
-  samplerPages: string; // what the free Sampler has
+  samplerUrl?: string; // free Sampler on Gumroad
+  samplerTitle?: string;
+  samplerPages?: string; // what the free Sampler has
   cover: ImageMetadata;
   coverAlt: string;
   coverSquare: ImageMetadata;
-  samplerCover: ImageMetadata;
-  samplerCoverAlt: string;
+  samplerCover?: ImageMetadata;
+  samplerCoverAlt?: string;
+  related?: { slug: string; title: string; text: string; image: ImageMetadata }; // cross-sell band (books without a sampler)
   previews: Preview[]; // gallery on the book page (first = cover)
   featured: Preview[]; // 3 small previews on the home page card
   meta: string[]; // chips in the buy box
@@ -153,6 +169,171 @@ export const BOOKS: Book[] = [
       answerKeyPages: 2,
       paperSizes: 'US Letter + A4, landscape',
       zipSize: 'about 7 MB',
+      license: 'one home or one classroom',
+    },
+  },
+  {
+    slug: 'dino-busy-book',
+    title: 'My First Dino',
+    titleAccent: 'Busy Book',
+    seoTitle: 'My First Dino Busy Book: colors, counting and shapes, ages 3–4',
+    description:
+      '18 hands-on, reusable dino pages for ages 3–4: colors, counting, shapes, matching, patterns and tracing.',
+    ages: 'Ages 3–4',
+    agesLong: 'Ages 3–4 (preschool)',
+    price: '$7+',
+    priceNote: 'pay what you want',
+    priceUSD: 7,
+    pricePHP: 249, // Boss approved 2026-12-19
+    gumroadUrl: 'https://migsbaldemore.gumroad.com/l/dino-busy-book',
+    cover: dnCover,
+    coverAlt: 'My First Dino Busy Book cover: friendly cartoon dinos and a busy book page',
+    coverSquare: dnCoverSquare,
+    related: { slug: 'dino-mini-busy-book', title: 'Just want to try?', text: 'The <b>Dino Mini Busy Book</b> has 8 of these pages for ₱149 / $2.50+.', image: dnMiniCoverSquare },
+    previews: [
+      { image: dnCover, alt: 'My First Dino Busy Book cover', caption: 'Cover' },
+      { image: dnInside, alt: 'All pages at a glance', caption: 'All 18 pages' },
+      { image: dnP01, alt: 'Page 1: Color nests', caption: 'Color nests' },
+      { image: dnP07, alt: 'Page 7: Count the eggs 1–5', caption: 'Count the eggs 1–5' },
+      { image: dnP06, alt: 'Page 6: Shapes on dino backs', caption: 'Shapes on dino backs' },
+      { image: dnP08, alt: 'Page 8: Shadow match', caption: 'Shadow match' },
+      { image: dnP11, alt: 'Page 11: What comes next?', caption: 'What comes next?' },
+      { image: dnP16, alt: 'Page 16: Egg to baby story cards', caption: 'Egg to baby' },
+      { image: dnCutouts, alt: 'A cut-out sheet and the answer key', caption: 'Cut-outs + answer key' },
+    ],
+    featured: [
+      { image: dnP01, alt: 'Page 1: Color nests', caption: 'Color nests' },
+      { image: dnP07, alt: 'Page 7: Count the eggs 1–5', caption: 'Count the eggs 1–5' },
+      { image: dnP15, alt: 'Page 15: Plants or meat?', caption: 'Plants or meat?' },
+    ],
+    meta: ['Ages 3–4', '30-page PDF', 'US Letter + A4'],
+    highlights: [
+      '18 activity pages in 3 levels: colors, counting, shapes, patterns, tracing',
+      '81 cut-out pieces, all 4 cm or bigger, each tagged with its page number',
+      'Answer key + how-to page, 30-page PDF in US Letter and A4',
+    ],
+    insideLead: 'One ZIP with the same book in two paper sizes, 30 pages each.',
+    inside: [
+      { n: '18', color: 'var(--mint)', title: 'Activity pages in 3 levels', text: 'They go from easy to harder. Two pages are marked "Stretch" and one letter page is optional.', levels: true },
+      { n: '9', color: 'var(--lavender)', title: 'Cut-out sheets', text: '81 pieces, all 4 cm (about 1.5 in) or bigger, each tagged with its page number.' },
+      { n: '1', color: 'var(--pink)', title: 'Answer key', text: 'For grown-ups.' },
+      { n: '+', color: '#fff', title: 'Cover and how-to page', text: 'Printing, laminating, dots and safety tips.' },
+    ],
+    areas: [
+      { title: 'Colors and matching', tile: 'feelings', items: ['Color nests: put each baby dino in its color nest', 'Egg match: find the egg that looks the same', 'Shadow match: which shadow fits?', 'Find my mama: match each baby to its mama'] },
+      { title: 'Numbers, size and shapes', tile: 'numbers', items: ['Count the eggs 1, 2, 3 and 1–5', 'Count the eggs 6–10 in ten-frames <span class="tag-s">Stretch</span>', 'Big and small; small, medium, big', 'Shapes on dino backs: circle, square, triangle'] },
+      { title: 'Thinking (sort, patterns, order)', tile: 'letters', items: ['What comes next? AB patterns, and AAB patterns <span class="tag-s">Stretch</span>', 'Plants or meat? Sort plant-eaters and meat-eaters', 'Egg to baby: first, next, last story cards', 'D is for dinosaur: find every D, trace a big D (optional)'] },
+      { title: 'Hands (pre-writing)', tile: 'cutting', items: ['Dino trails: straight lines', 'Hills and mountains: waves, zigzags and loops', 'Help Pip get home: follow the footprint path'] },
+    ],
+    who: [
+      { art: 'house', title: 'Parents', text: 'of 3–4 year olds: preschool practice, quiet time and travel.' },
+      { art: 'school', title: 'Teachers', text: 'Preschool and daycare centers and small groups.' },
+      { art: 'book', title: 'Homeschoolers', text: 'Hands-on pages to use again with each child.' },
+    ],
+    howto: [
+      '<b>Print</b> at "Actual size" (100%), landscape. Cut-out sheets are last, so you can print them on card stock.',
+      '<b>Laminate</b> the activity pages and cut-out sheets.',
+      '<b>An adult cuts</b> the pieces on the dashed lines and rounds the corners.',
+      '<b>Add dots:</b> rough side on each page spot, soft side on the back of each piece. 162 dots: one 200-pair pack of 1.5–2 cm hook-and-loop dots.',
+      "<b>Store</b> each page's pieces in a small bag labeled with the page number. Tracing pages: finger first, then a dry-erase marker.",
+    ],
+    howtoNeed: '<b>No laminator?</b> A print shop can print and laminate it for you, or use clear contact paper.',
+    safety: '<b>Adult supervision needed.</b> Small pieces and dots: keep away from children under 3 (choking hazard). An adult cuts, laminates and adds the dots. Use non-toxic dry-erase markers. Count the pieces back after play.',
+    faq: [
+      { q: 'What file do I get?', a: '1 ZIP (about 5 MB) with 2 PDFs: US Letter (11 × 8.5 in) and A4, both landscape, 30 pages each, plus a README with printing and safety tips.' },
+      { q: 'Can I use it in my classroom?', a: 'Yes: for one home, or for one classroom (one teacher). Print as many copies as you need for your own children or class. Please do not share, upload, sell or give away the files.' },
+      { q: 'Will anything be shipped?', a: 'No, this is a digital download. All sales are final. If a file will not open or something is missing, message us and we will fix it.' },
+      { q: 'Is there a smaller version?', a: 'Yes: the Dino Mini Busy Book has 8 of these pages (41 pieces) for ₱149 / $2.50+.' },
+    ],
+    facts: {
+      bookPages: 18,
+      pdfPages: 30,
+      cutoutSheets: 9,
+      pieces: '81',
+      answerKeyPages: 1,
+      paperSizes: 'US Letter + A4, landscape',
+      zipSize: 'about 5 MB',
+      license: 'one home or one classroom',
+    },
+  },
+  {
+    slug: 'dino-mini-busy-book',
+    title: 'My First Dino Mini',
+    titleAccent: 'Busy Book',
+    seoTitle: 'My First Dino Mini Busy Book: 8 printable pages, ages 3–4',
+    description: '8 hands-on dino pages for ages 3–4: the starter version of My First Dino Busy Book.',
+    ages: 'Ages 3–4',
+    agesLong: 'Ages 3–4 (preschool)',
+    price: '$2.50+',
+    priceNote: 'pay what you want',
+    priceUSD: 2.5,
+    pricePHP: 149, // Boss approved 2026-12-19
+    gumroadUrl: 'https://migsbaldemore.gumroad.com/l/dino-mini-busy-book',
+    cover: dnMiniCover,
+    coverAlt: 'My First Dino Mini Busy Book cover',
+    coverSquare: dnMiniCoverSquare,
+    related: { slug: 'dino-busy-book', title: 'Want more pages?', text: 'The full <b>My First Dino Busy Book</b> has 18 pages and 81 pieces for ₱249 / $7+.', image: dnCoverSquare },
+    previews: [
+      { image: dnMiniCover, alt: 'Dino Mini Busy Book cover', caption: 'Cover' },
+      { image: dnMiniInside, alt: 'All 8 mini pages at a glance', caption: 'All 8 pages' },
+      { image: dnP01, alt: 'Color nests', caption: 'Color nests' },
+      { image: dnP07, alt: 'Count the eggs 1–5', caption: 'Count the eggs 1–5' },
+      { image: dnP06, alt: 'Shapes on dino backs', caption: 'Shapes on dino backs' },
+      { image: dnP08, alt: 'Shadow match', caption: 'Shadow match' },
+      { image: dnP11, alt: 'What comes next?', caption: 'What comes next?' },
+      { image: dnP15, alt: 'Plants or meat?', caption: 'Plants or meat?' },
+    ],
+    featured: [
+      { image: dnP01, alt: 'Color nests', caption: 'Color nests' },
+      { image: dnP06, alt: 'Shapes on dino backs', caption: 'Shapes' },
+      { image: dnP11, alt: 'What comes next?', caption: 'Patterns' },
+    ],
+    meta: ['Ages 3–4', '16-page PDF', 'US Letter + A4'],
+    highlights: [
+      '8 activity pages: colors, size, shapes, counting 1–5, shadows, tracing, patterns, sorting',
+      '41 cut-out pieces, all 4 cm or bigger',
+      'Answer key + how-to page, 16-page PDF in US Letter and A4',
+    ],
+    insideLead: 'One ZIP with the same mini book in two paper sizes, 16 pages each.',
+    inside: [
+      { n: '8', color: 'var(--mint)', title: 'Activity pages', text: 'Easy (M1–M3), medium (M4–M7) and harder (M8).' },
+      { n: '5', color: 'var(--lavender)', title: 'Cut-out sheets', text: '41 pieces, all 4 cm or bigger, each tagged with its page (M1–M8).' },
+      { n: '1', color: 'var(--pink)', title: 'Answer key', text: 'For grown-ups.' },
+      { n: '+', color: '#fff', title: 'Cover and how-to page', text: 'Printing, laminating, dots and safety tips.' },
+    ],
+    areas: [
+      { title: 'Colors and matching', tile: 'feelings', items: ['Color nests', 'Shadow match'] },
+      { title: 'Numbers, size and shapes', tile: 'numbers', items: ['Big and small', 'Shapes on dino backs: circle, square, triangle', 'Count the eggs 1–5'] },
+      { title: 'Thinking', tile: 'letters', items: ['What comes next? AB patterns', 'Plants or meat? Sorting'] },
+      { title: 'Hands (pre-writing)', tile: 'cutting', items: ['Hills and mountains: tracing waves, zigzags and loops'] },
+    ],
+    who: [
+      { art: 'house', title: 'Parents', text: 'of 3–4 year olds: preschool practice, quiet time and travel.' },
+      { art: 'school', title: 'Teachers', text: 'Preschool and daycare centers and small groups.' },
+      { art: 'book', title: 'Homeschoolers', text: 'Hands-on pages to use again with each child.' },
+    ],
+    howto: [
+      '<b>Print</b> at "Actual size" (100%), landscape, on card stock.',
+      '<b>Laminate</b> the activity pages and cut-out sheets.',
+      '<b>An adult cuts</b> the pieces on the dashed lines.',
+      '<b>Add dots:</b> rough side on each page spot, soft side on each piece. 82 dots: one 100-pair pack of 1.5–2 cm hook-and-loop dots.',
+      "<b>Store</b> each page's pieces in a small labeled bag.",
+    ],
+    howtoNeed: '<b>No laminator?</b> A print shop can print and laminate it for you, or use clear contact paper.',
+    safety: '<b>Adult supervision needed.</b> Small pieces and dots: keep away from children under 3 (choking hazard). An adult cuts, laminates and adds the dots. Use non-toxic dry-erase markers. Count the pieces back after play.',
+    faq: [
+      { q: 'What file do I get?', a: '1 ZIP (about 3 MB) with 2 PDFs: US Letter and A4, both landscape, 16 pages each, plus a README.' },
+      { q: 'How is it different from the full Dino book?', a: 'The mini has 8 of the 18 pages and 41 of the 81 pieces. Same dinos and art.' },
+      { q: 'Will anything be shipped?', a: 'No, this is a digital download. All sales are final. If a file will not open or something is missing, message us and we will fix it.' },
+    ],
+    facts: {
+      bookPages: 8,
+      pdfPages: 16,
+      cutoutSheets: 5,
+      pieces: '41',
+      answerKeyPages: 1,
+      paperSizes: 'US Letter + A4, landscape',
+      zipSize: 'about 3 MB',
       license: 'one home or one classroom',
     },
   },

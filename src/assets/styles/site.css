@@ -296,3 +296,15 @@ textarea:focus-visible, button:focus-visible { outline: 4px solid var(--sky); ou
 /* Logo image (Option 3 letter tiles, picked by the Boss 2026-12-18) */
 .logo-img { height: 46px; width: auto; display: block; }
 @media (max-width: 420px) { .logo-img { height: 36px; } }
+
+/* Shop grid (shop page + home "More busy books") */
+.shop-grid { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+  .shop-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .shop-card .cover img { display: block; width: 100%; height: auto; }
+  .shop-card .body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .shop-card h2 { font-size: 1.3rem; margin: 0; }
+  .shop-card h2 a { color: inherit; text-decoration: none; }
+  .shop-card p { margin: 0; }
+  .shop-card .age { font-weight: 700; font-size: 0.85rem; color: var(--coral, #ff7a59); }
+  .shop-card .price { margin-top: 6px; }
+  .shop-card .btn-row { margin-top: auto; padding-top: 10px; }

@@ -4,10 +4,12 @@ import Layout from '~/layouts/PageLayout.astro';
 import Art from '~/components/art/Art.astro';
 import SamplerForm from '~/components/site/SamplerForm.astro';
 import Faq from '~/components/site/Faq.astro';
-import { FEATURED_BOOK as book } from '~/data/books';
+import { FEATURED_BOOK as book, BOOKS } from '~/data/books';
 import { getPermalink } from '~/utils/permalinks';
 
 const bookHref = getPermalink(`/books/${book.slug}/`);
+const shopHref = getPermalink('/shop/');
+const more = BOOKS.filter((b) => b.slug !== book.slug);
 
 const metadata = {
   title: 'Bibo Busy Books: printable, reusable busy books for kids',
@@ -48,7 +50,7 @@ const skills = [
         </ul>
         <div class="btn-row">
           <a class="btn primary big" href="#sampler">Get the free pages</a>
-          <a class="btn big" href={bookHref}>Shop busy books</a>
+          <a class="btn big" href={shopHref}>Shop busy books</a>
         </div>
       </div>
       <div class="hero-art"><Art name="hero" /></div>
@@ -100,7 +102,7 @@ const skills = [
         <div>
           <h2 style="margin-bottom:.2em">{book.title} {book.titleAccent}</h2>
           <p style="font-weight:600;margin-bottom:10px">{book.agesLong}</p>
-          <div class="price" aria-label="Price: 9 dollars or more">{book.price} <small>{book.priceNote}</small></div>
+          <div class="price" aria-label={`Price: ${book.price.replace("+", "")} US dollars or more`}>{book.price} <small>{book.priceNote}</small></div>
           <ul class="ticks" style="margin-top:14px">
             {book.highlights.map((h) => <li>{h}</li>)}
           </ul>
@@ -112,6 +114,35 @@ const skills = [
       </div>
     </div>
   </section>
+
+  <!-- MORE BOOKS -->
+  {more.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="center"><span class="eyebrow">New</span><h2>More busy books</h2></div>
+        <ul class="shop-grid">
+          {more.map((b) => (
+            <li class="card shop-card">
+              <a class="cover" href={getPermalink(`/books/${b.slug}/`)}>
+                <Image src={b.coverSquare} widths={[320, 520]} sizes="(min-width: 960px) 320px, 92vw" alt={b.coverAlt} />
+              </a>
+              <div class="body">
+                <span class="age">{b.ages}</span>
+                <h3 style="margin:0"><a href={getPermalink(`/books/${b.slug}/`)} style="color:inherit;text-decoration:none">{b.title} {b.titleAccent}</a></h3>
+                <p>{b.description}</p>
+                <div class="price">{b.price} <small>· ₱{b.pricePHP}</small></div>
+                <div class="btn-row">
+                  <button type="button" class="btn primary" data-add-to-cart={b.slug} data-label="Add to cart">Add to cart</button>
+                  <a class="btn" href={getPermalink(`/books/${b.slug}/`)}>See inside</a>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p class="center" style="margin-top:18px"><a class="btn" href={shopHref}>See all books</a></p>
+      </div>
+    </section>
+  )}
 
   <!-- SKILLS STRIP -->
   <section class="section alt">

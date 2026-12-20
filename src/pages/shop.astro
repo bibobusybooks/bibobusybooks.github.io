@@ -1,0 +1,55 @@
+---
+// Shop: every book in src/data/books.ts, in BOOKS order.
+import { Image } from 'astro:assets';
+import Layout from '~/layouts/PageLayout.astro';
+import { BOOKS } from '~/data/books';
+import { getPermalink } from '~/utils/permalinks';
+
+const metadata = {
+  title: 'Shop busy books',
+  description: 'All Bibo Busy Books: printable, reusable busy books for ages 3–6. Pay by card, PayPal, GCash or bank transfer.',
+};
+---
+
+<Layout metadata={metadata}>
+  <section class="section confetti">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow">Shop</span>
+        <h1>Our busy books</h1>
+        <p class="lead">Printable PDF, US Letter + A4. Pay by card or PayPal, or in pesos by GCash or bank transfer.</p>
+      </div>
+      <ul class="shop-grid">
+        {
+          BOOKS.map((b) => {
+            const href = getPermalink(`/books/${b.slug}/`);
+            return (
+              <li class="card shop-card">
+                <a class="cover" href={href}>
+                  <Image src={b.coverSquare} widths={[320, 520]} sizes="(min-width: 960px) 320px, (min-width: 620px) 45vw, 92vw" alt={b.coverAlt} />
+                </a>
+                <div class="body">
+                  <span class="age">{b.ages}</span>
+                  <h2>
+                    <a href={href}>
+                      {b.title} {b.titleAccent}
+                    </a>
+                  </h2>
+                  <p>{b.description}</p>
+                  <div class="price">
+                    {b.price} <small>· ₱{b.pricePHP}</small>
+                  </div>
+                  <div class="btn-row">
+                    <button type="button" class="btn primary" data-add-to-cart={b.slug} data-label="Add to cart">Add to cart</button>
+                    <a class="btn" href={href}>See inside</a>
+                  </div>
+                </div>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+  </section>
+</Layout>
+

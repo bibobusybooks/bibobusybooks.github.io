@@ -50,7 +50,7 @@ const productSchema = {
   <div class="confetti">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb">
-        <a href={getHomePermalink()}>Home</a> &nbsp;/&nbsp; <a href={Astro.url.pathname}>Shop</a> &nbsp;/&nbsp; {book.title}
+        <a href={getHomePermalink()}>Home</a> &nbsp;/&nbsp; <a href={getPermalink('/shop/')}>Shop</a> &nbsp;/&nbsp; {book.title}
       </nav>
 
       <div class="book-top">
@@ -77,12 +77,13 @@ const productSchema = {
           <h1 style="font-size:clamp(1.9rem,4.5vw,2.5rem)">{book.title} <span class="accent">{book.titleAccent}</span></h1>
           <p style="margin-bottom:6px">{book.description}</p>
           <ul class="meta">{book.meta.map((m) => <li>{m}</li>)}</ul>
-          <div class="price" aria-label="Price: 9 dollars or more">{book.price} <small>{book.priceNote}</small></div>
+          <div class="price" aria-label={`Price: ${book.price.replace("+", "")} US dollars or more`}>{book.price} <small>{book.priceNote}</small></div>
           <p class="fine" style="margin:4px 0 16px">Pay by card, PayPal, GCash or bank transfer. <b>{`₱${book.pricePHP}`}</b> in the Philippines.</p>
           <button type="button" class="btn primary big" data-add-to-cart={book.slug} data-label="Add to cart">Add to cart</button>
           <a class="buy-now" href={book.gumroadUrl}>or buy now with card / PayPal on Gumroad →</a>
           <p class="after">Digital download. Nothing is shipped.</p>
-          <a class="free-link" href={samplerHref}>Try 5 pages free first →</a>
+          {book.samplerUrl && <a class="free-link" href={samplerHref}>Try 5 pages free first →</a>}
+          {book.related && <a class="free-link" href={getPermalink(`/books/${book.related.slug}/`)}>{book.related.title} See the {book.related.slug.includes('mini') ? 'mini' : 'full'} book →</a>}
         </aside>
       </div>
     </div>
@@ -178,14 +179,26 @@ const productSchema = {
   <!-- FREE SAMPLER LINK -->
   <section class="section confetti">
     <div class="wrap">
-      <div class="sampler-band card">
-        <Image src={book.samplerCover} widths={[220, 440]} sizes="220px" alt={book.samplerCoverAlt} />
-        <div>
-          <h2 style="margin-bottom:.25em">Not sure yet? Try 5 pages free.</h2>
-          <p style="margin:0">The {book.samplerTitle} has the {book.samplerPages}.</p>
+      {book.samplerCover && (
+        <div class="sampler-band card">
+          <Image src={book.samplerCover} widths={[220, 440]} sizes="220px" alt={book.samplerCoverAlt || ''} />
+          <div>
+            <h2 style="margin-bottom:.25em">Not sure yet? Try 5 pages free.</h2>
+            <p style="margin:0">The {book.samplerTitle} has the {book.samplerPages}.</p>
+          </div>
+          <a class="btn big" href={samplerHref}>Get the free pages</a>
         </div>
-        <a class="btn big" href={samplerHref}>Get the free pages</a>
-      </div>
+      )}
+      {book.related && (
+        <div class="sampler-band card">
+          <Image src={book.related.image} widths={[220, 440]} sizes="220px" alt="" />
+          <div>
+            <h2 style="margin-bottom:.25em">{book.related.title}</h2>
+            <p style="margin:0" set:html={book.related.text} />
+          </div>
+          <a class="btn big" href={getPermalink(`/books/${book.related.slug}/`)}>See the book</a>
+        </div>
+      )}
     </div>
   </section>
 
