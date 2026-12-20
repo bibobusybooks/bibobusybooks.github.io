@@ -20,7 +20,7 @@ const { book } = Astro.props;
 const MAIN_SIZES = '(min-width: 1160px) 660px, (min-width: 940px) 56vw, 92vw';
 const gallery = await Promise.all(
   book.previews.map(async (p) => {
-    const img = await getImage({ src: p.image, widths: [500, 800, 1100], sizes: MAIN_SIZES, format: 'webp' });
+    const img = await getImage({ src: p.image, widths: [500, 700], sizes: MAIN_SIZES, format: 'webp' });
     return { ...p, src: img.src, srcset: img.srcSet.attribute };
   })
 );
@@ -222,4 +222,19 @@ const productSchema = {
       buttons.forEach((x) => x.setAttribute('aria-current', String(x === b)));
     })
   );
+
+  // previews: no right-click "Save image", no dragging the picture out (deterrent only; previews are watermarked)
+  document.querySelectorAll<HTMLElement>('.gallery').forEach((g) => {
+    g.addEventListener('contextmenu', (e) => e.preventDefault());
+    g.addEventListener('dragstart', (e) => e.preventDefault());
+  });
 </script>
+
+<style is:global>
+  .gallery img {
+    -webkit-user-drag: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+</style>
