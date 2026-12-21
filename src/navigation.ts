@@ -15,5 +15,6 @@ export const footerLinks = [
   { text: 'Free Sampler', href: getPermalink('/free-sampler/') },
   { text: 'About', href: getPermalink('/about/') },
   { text: 'Contact', href: getPermalink('/contact/') },
+  { text: 'Feedback', href: getPermalink('/feedback/') },
   { text: 'Privacy', href: getPermalink('/privacy/') },
 ];

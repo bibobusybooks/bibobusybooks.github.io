@@ -4,7 +4,7 @@ import { getPermalink } from '~/utils/permalinks';
 
 const metadata = {
   title: 'Privacy',
-  description: 'What Bibo Busy Books collects (your email, and your name and message if you contact us), why, and how to unsubscribe or delete it.',
+  description: 'What Bibo Busy Books collects (your details when you order, sign up or contact us), why, and how to unsubscribe or delete it.',
 };
 const contact = getPermalink('/contact/');
 ---
@@ -13,12 +13,15 @@ const contact = getPermalink('/contact/');
   <section class="section">
     <div class="wrap prose">
       <h1 style="font-size:clamp(2rem,5vw,2.8rem)">Privacy</h1>
-      <p class="lead">Short and plain: what we collect, why, and how to remove it. Last updated: December 18, 2026.</p>
+      <p class="lead">Short and plain: what we collect, why, and how to remove it. Last updated: December 21, 2026.</p>
 
       <h2>What we collect</h2>
       <ul>
         <li><b>Free Sampler sign-up:</b> your email address, that you ticked the "send me" box, the date, and which page you signed up on.</li>
         <li><b>Contact form:</b> your name, your email address, your message and the date.</li>
+        <li><b>GCash or bank order:</b> your name, your email address, the books, the total, your payment reference number and the date.</li>
+        <li><b>Feedback page:</b> only your answers and the date. We do not ask for your name or email there.</li>
+        <li><b>Shop counters:</b> anonymous counts, such as how many times a book was added to a cart.</li>
       </ul>
       <p>We do not ask for anything else. We do not use advertising trackers on this site.</p>
 
@@ -26,6 +29,8 @@ const contact = getPermalink('/contact/');
       <ul>
         <li>To send you the free pages and, if you said yes, short emails about new books.</li>
         <li>To answer your message.</li>
+        <li>To check your payment and send your files.</li>
+        <li>To make the website better and choose which books to make next.</li>
       </ul>
 
       <h2>Where it is kept</h2>
@@ -36,8 +41,9 @@ const contact = getPermalink('/contact/');
 
       <h2>Buying a book</h2>
       <p>
-        Checkout and downloads happen on Gumroad. This site never sees your card details. Gumroad has its own privacy
-        policy for what it collects at checkout.
+        If you pay by card or PayPal, checkout and downloads happen on Gumroad. This site never sees your card details.
+        Gumroad has its own privacy policy for what it collects at checkout. If you pay by GCash or bank transfer, you pay
+        in your own app and send us the order form. We share the files with your email address through Google Drive.
       </p>
 
       <h2>Unsubscribe or delete your data</h2>

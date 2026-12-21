@@ -13,6 +13,9 @@ import krP09 from '~/assets/images/books/kinder-ready/kr-p09.webp';
 import krP14 from '~/assets/images/books/kinder-ready/kr-p14.webp';
 import krP17 from '~/assets/images/books/kinder-ready/kr-p17.webp';
 import krP20 from '~/assets/images/books/kinder-ready/kr-p20.webp';
+import xmCover from '~/assets/images/books/christmas-bundle/xmas-cover.webp';
+import xmCoverSquare from '~/assets/images/books/christmas-bundle/xmas-cover-square.webp';
+import xmCards from '~/assets/images/books/christmas-bundle/xmas-gift-cards.webp';
 import dnCover from '~/assets/images/books/dino-3-4/dino-cover.webp';
 import dnCoverSquare from '~/assets/images/books/dino-3-4/dino-cover-square.webp';
 import dnMiniCover from '~/assets/images/books/dino-3-4/dino-mini-cover.webp';
@@ -170,6 +173,88 @@ export const BOOKS: Book[] = [
       paperSizes: 'US Letter + A4, landscape',
       zipSize: 'about 7 MB',
       license: 'one home or one classroom',
+    },
+  },
+  {
+    slug: 'christmas-gift-bundle',
+    title: 'Christmas Gift',
+    titleAccent: 'Bundle',
+    seoTitle: 'Christmas Gift Bundle: 2 printable busy books, ages 3–6',
+    description: 'Two printable busy books and a page of gift cards: Kinder Ready and My First Dino, for ages 3–6.',
+    ages: 'Ages 3–6',
+    agesLong: 'Ages 3–6 (preschool to kindergarten)',
+    price: '$13+',
+    priceNote: 'pay what you want',
+    priceUSD: 13,
+    pricePHP: 449, // Boss approved 2026-12-21 (separate: $16 / ₱548)
+    gumroadUrl: 'https://migsbaldemore.gumroad.com/l/christmas-gift-bundle',
+    cover: xmCover,
+    coverAlt: 'Christmas Gift Bundle cover: Kinder Ready and My First Dino Busy Book with a parol and a gift',
+    coverSquare: xmCoverSquare,
+    related: { slug: 'dino-busy-book', title: 'Just want one book?', text: 'The <b>My First Dino Busy Book</b> on its own is ₱249 / $7+.', image: dnCoverSquare },
+    previews: [
+      { image: xmCover, alt: 'Christmas Gift Bundle cover', caption: 'Cover' },
+      { image: xmCards, alt: 'Two gift cards: Merry Christmas! and Maligayang Pasko!', caption: 'Gift cards' },
+      { image: dnInside, alt: 'My First Dino Busy Book: all 18 pages at a glance', caption: 'Dino: all 18 pages' },
+      { image: krInside, alt: 'Kinder Ready: all 20 pages at a glance', caption: 'Kinder Ready: all 20 pages' },
+      { image: dnP07, alt: 'Dino book page 7: Count the eggs 1–5', caption: 'Count the eggs 1–5' },
+      { image: dnP11, alt: 'Dino book page 11: What comes next?', caption: 'What comes next?' },
+      { image: krP09, alt: 'Kinder Ready page 9: Ten-frame, make 10', caption: 'Ten-frame: make 10' },
+      { image: krP14, alt: 'Kinder Ready page 14: Build a word', caption: 'Build a word (CVC)' },
+    ],
+    featured: [
+      { image: xmCards, alt: 'Two printable gift cards', caption: 'Gift cards' },
+      { image: dnP07, alt: 'Count the eggs 1–5', caption: 'Count the eggs 1–5' },
+      { image: krP14, alt: 'Build a word', caption: 'Build a word (CVC)' },
+    ],
+    meta: ['Ages 3–6', '2 books + gift cards', 'US Letter + A4'],
+    highlights: [
+      'My First Dino Busy Book (ages 3–4): 18 activity pages',
+      'Kinder Ready Busy Book (ages 5–6): 20 book pages',
+      '2 printable gift cards: Merry Christmas! and Maligayang Pasko!',
+    ],
+    insideLead: 'Three ZIP files: the two books and the gift cards. Bought separately, the books are ₱548 / $16.',
+    inside: [
+      { n: '18', color: 'var(--mint)', title: 'My First Dino Busy Book', text: 'Ages 3–4. Activity pages for colors, counting, shapes, matching, patterns and tracing. 81 cut-out pieces.' },
+      { n: '20', color: 'var(--butter)', title: 'Kinder Ready Busy Book', text: 'Ages 5–6. Letters, sounds, numbers, cutting and feelings, with a skills checklist and a progress tracker. About 205 pieces.' },
+      { n: '2', color: 'var(--pink)', title: 'Gift cards', text: 'Merry Christmas! and Maligayang Pasko! Write the names, then give one with the printed book.' },
+      { n: '+', color: '#fff', title: 'How-to pages and answer keys', text: 'In both books: printing, laminating, dots and safety tips.' },
+    ],
+    areas: [
+      { title: 'Letters and words', tile: 'letters', items: ['Big and little letters A–I and first sounds', 'Name builder and look-and-know words', 'Build a word: CVC words with a picture clue'] },
+      { title: 'Numbers and shapes', tile: 'numbers', items: ['Counting 1–5, then 1–10 and ten-frames', 'Circle, square, triangle, rectangle', 'More, less, same, and patterns'] },
+      { title: 'Colors and matching', tile: 'feelings', items: ['Color nests and egg match', 'Shadow match', 'Find my mama'] },
+      { title: 'Hands (fine motor)', tile: 'cutting', items: ['Tracing lines, waves, zigzags and loops', 'Cutting strips: straight and zigzag', 'Cut and build a turtle'] },
+    ],
+    who: [
+      { art: 'house', title: 'Parents', text: 'who need a gift they can print at home, even at the last minute.' },
+      { art: 'book', title: 'Titos, titas, lolos and lolas', text: 'Print a book and write the name on the gift card.' },
+      { art: 'school', title: 'Teachers', text: 'Printed gifts for the children in one class.' },
+    ],
+    howto: [
+      '<b>Pick the book</b> that fits the child: Dino for ages 3–4, Kinder Ready for ages 5–6.',
+      '<b>Print</b> at "Actual size" (100%), landscape, on card stock. Print the gift card page too.',
+      '<b>An adult cuts</b> the gift cards on the dashed lines and writes the names.',
+      '<b>Laminate and add dots</b> with the how-to page in each book.',
+      '<b>Short on time?</b> Give the gift card first, then print the book during the break.',
+    ],
+    howtoNeed: '<b>No laminator?</b> A print shop can print and laminate it for you, or use clear contact paper.',
+    safety: '<b>Adult supervision needed.</b> Small pieces and dots: keep away from children under 3 (choking hazard). An adult cuts, laminates and adds the dots. Use non-toxic dry-erase markers. Count the pieces back after play.',
+    faq: [
+      { q: 'What files do I get?', a: '3 ZIP files (about 12 MB in all): My First Dino Busy Book, Kinder Ready Busy Book and the gift cards. Every PDF comes in US Letter and A4, landscape.' },
+      { q: 'Can I give the printed books as gifts?', a: 'Yes. With this bundle you may give printed copies to children in your family or class. Please do not share, upload or sell the PDF files, and do not sell printed copies.' },
+      { q: 'Will anything be shipped?', a: 'No, this is a digital download. All sales are final. If a file will not open or something is missing, message us and we will fix it.' },
+      { q: 'I already have one of the books. Should I buy this?', a: 'No, the bundle has the same two books. Buy the other book on its own.' },
+    ],
+    facts: {
+      bookPages: 38,
+      pdfPages: 72,
+      cutoutSheets: 26,
+      pieces: 'about 285',
+      answerKeyPages: 3,
+      paperSizes: 'US Letter + A4, landscape',
+      zipSize: 'about 12 MB',
+      license: 'one home or one classroom; printed copies may be given as gifts to children in the family or class',
     },
   },
   {

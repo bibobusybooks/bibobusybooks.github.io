@@ -1,0 +1,115 @@
+---
+// Two short forms → Apps Script → "surveys" and "wishes" tabs. The script sums them up every month for the Analyst.
+import Layout from '~/layouts/PageLayout.astro';
+import { PUBLIC_FORMS_URL } from '~/config';
+import { getPermalink } from '~/utils/permalinks';
+import { EASE, FOUND, AGES, KINDS } from '~/data/feedback';
+
+const metadata = {
+  title: 'Feedback',
+  description: 'Tell Bibo Busy Books how our website worked for you, and which printables you want us to make next.',
+};
+---
+
+<Layout metadata={metadata}>
+  <section class="section">
+    <div class="wrap fb">
+      <div>
+        <h1 style="font-size:clamp(2rem,5vw,2.8rem)">Help us make better books</h1>
+        <p class="lead">Two short forms. Answer one or both.</p>
+      </div>
+
+      <div class="card" id="website">
+        <h2>How was our website?</h2>
+        <form class="form" method="post" action={PUBLIC_FORMS_URL} data-forms-url={PUBLIC_FORMS_URL} data-thanks="survey-thanks">
+          <input type="hidden" name="type" value="survey" />
+          <fieldset class="fb-set">
+            <legend>How easy was it to use our website?</legend>
+            <div class="fb-opts">
+              {EASE.map((o) => <label class="fb-opt"><input type="radio" name="ease" value={o.id} required /><span>{o.label}</span></label>)}
+            </div>
+          </fieldset>
+          <fieldset class="fb-set">
+            <legend>If you bought a book, how easy was paying? <small>(optional)</small></legend>
+            <div class="fb-opts">
+              {EASE.map((o) => <label class="fb-opt"><input type="radio" name="paying" value={o.id} /><span>{o.label}</span></label>)}
+            </div>
+          </fieldset>
+          <fieldset class="fb-set">
+            <legend>How did you find us? <small>(optional)</small></legend>
+            <div class="fb-opts">
+              {FOUND.map((o) => <label class="fb-opt"><input type="radio" name="found" value={o.id} /><span>{o.label}</span></label>)}
+            </div>
+          </fieldset>
+          <label class="field">What should we fix or make better? (optional) <textarea name="comment" rows="3" maxlength="1000"></textarea></label>
+          <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+          <button class="btn primary" type="submit">Send my answers</button>
+          <p class="form-status" role="status" aria-live="polite" hidden></p>
+        </form>
+        <div class="thanks" id="survey-thanks" hidden>
+          <h3 tabindex="-1">Salamat! Thank you.</h3>
+          <p>We read every answer.</p>
+        </div>
+      </div>
+
+      <div class="card" id="wishes">
+        <h2>What should we make next?</h2>
+        <form class="form" method="post" action={PUBLIC_FORMS_URL} data-forms-url={PUBLIC_FORMS_URL} data-thanks="wish-thanks" id="wish-form">
+          <input type="hidden" name="type" value="wish" />
+          <fieldset class="fb-set">
+            <legend>Which printables do you want? Pick any.</legend>
+            <div class="fb-opts">
+              {KINDS.map((o) => <label class="fb-opt"><input type="checkbox" name="kinds" value={o.id} /><span>{o.label}</span></label>)}
+            </div>
+          </fieldset>
+          <fieldset class="fb-set">
+            <legend>How old is your child or class? <small>(optional)</small></legend>
+            <div class="fb-opts">
+              {AGES.map((o) => <label class="fb-opt"><input type="checkbox" name="ages" value={o.id} /><span>{o.label}</span></label>)}
+            </div>
+          </fieldset>
+          <label class="field">A theme or idea you want (optional) <textarea name="idea" rows="3" maxlength="1000" placeholder="e.g. trucks, farm animals, telling time"></textarea></label>
+          <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+          <button class="btn primary" type="submit">Send my wishes</button>
+          <p class="form-status" role="status" aria-live="polite" hidden></p>
+        </form>
+        <div class="thanks" id="wish-thanks" hidden>
+          <h3 tabindex="-1">Salamat! We got your ideas.</h3>
+          <p>We look at them every month when we choose our next books.</p>
+          <a class="btn" href={getPermalink('/shop/')}>See our books</a>
+        </div>
+      </div>
+
+      <p class="fine">
+        We do not ask for your name or email here. Need a reply? Use the <a href={getPermalink('/contact/')}>contact form</a>.
+      </p>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import '~/scripts/forms';
+
+  // A wish needs at least one tick or an idea. The message sits on the first tick box.
+  const form = document.getElementById('wish-form') as HTMLFormElement;
+  const first = form.querySelector<HTMLInputElement>('input[name=kinds]')!;
+  const idea = form.querySelector<HTMLTextAreaElement>('textarea[name=idea]')!;
+  const check = () =>
+    first.setCustomValidity(form.querySelector('input[name=kinds]:checked') || idea.value.trim() ? '' : 'Please pick at least one, or type an idea below.');
+  form.addEventListener('input', check);
+  check();
+</script>
+
+<style>
+  .fb { max-width: 760px; display: grid; gap: 22px; }
+  .fb .card { scroll-margin-top: 130px; }
+  .fb-set { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .fb-set legend { font-weight: 700; color: var(--navy); padding: 0; margin-bottom: 8px; }
+  .fb-set small { font-weight: 500; }
+  .fb-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fb-opt { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 8px 14px; border: 2px solid var(--ink); border-radius: 99px; background: var(--cream); font-weight: 600; cursor: pointer; }
+  .fb-opt:has(input:checked) { background: var(--butter); }
+  .fb-opt:has(input:focus-visible) { outline: 3px solid var(--navy); outline-offset: 2px; }
+  .fb-opt input { width: 18px; height: 18px; margin: 0; accent-color: var(--navy); }
+  .fb textarea { min-height: 96px; }
+</style>

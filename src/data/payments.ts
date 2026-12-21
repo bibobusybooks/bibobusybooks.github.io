@@ -19,6 +19,6 @@ const BANK_QR = '/pay/bank-qr.png';
 
 export const PAY_METHODS: PayMethod[] = [
   { id: 'card', label: 'Credit / debit card or PayPal', note: 'Secure checkout on Gumroad, charged in USD. Your download comes right away.', qr: null, manual: false },
-  { id: 'gcash', label: 'GCash', note: 'Open GCash, tap Scan, scan our QR Ph code, pay the peso total, then send the form below.', qr: GCASH_QR, manual: true },
-  { id: 'bank', label: 'Bank transfer (InstaPay)', note: 'Open your bank app, choose Scan QR / QR Ph, scan our code, pay the peso total, then send the form below.', qr: BANK_QR, manual: true },
+  { id: 'gcash', label: 'GCash', note: 'Open GCash, tap Scan, scan our QR Ph code, pay the peso total, then type the reference number below.', qr: GCASH_QR, manual: true },
+  { id: 'bank', label: 'Bank transfer (InstaPay)', note: 'Open your bank app, choose Scan QR / QR Ph, scan our code, pay the peso total, then type the reference number below.', qr: BANK_QR, manual: true },
 ];

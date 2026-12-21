@@ -1,7 +1,8 @@
 ---
 // Checkout: the buyer picks how to pay.
 // - Card / PayPal → Gumroad (one button per book; Gumroad sends the download).
-// - GCash / bank transfer (one QR Ph) → scan the Boss's QR, pay the peso total, send this form with the reference number.
+// - GCash / bank transfer (one QR Ph), two steps (Boss, 2026-12-21): 1) name + email, 2) QR code + reference number.
+//   The QR never shows before step 1 is filled in. Nothing is sent until the buyer taps "Send my order".
 //   The order goes to the "orders" tab of the Sheet and the Boss gets an email; the Boss checks the payment and emails the files.
 import Layout from '~/layouts/PageLayout.astro';
 import { PAY_METHODS } from '~/data/payments';
@@ -46,26 +47,16 @@ const metadata = {
         </div>
 
         {
-          PAY_METHODS.map((m) => (
+          PAY_METHODS.filter((m) => !(m.manual && m.qr)).map((m) => (
             <div class="co-panel" data-panel={m.id} hidden={m.id !== 'card'}>
-              {(!m.manual || m.qr) && <p>{m.note}</p>}
+              {!m.manual && <p>{m.note}</p>}
               {m.id === 'card' && (
                 <div>
                   <ul id="co-gumroad" class="co-gumroad" />
                   <p class="fine">Pay-what-you-want books: the price shown is the minimum. Gumroad emails you the download link.</p>
                 </div>
               )}
-              {m.manual && m.qr && (
-                <div class="co-manual">
-                  <figure class="co-qr">
-                    <img src={m.qr} alt={`${m.label} QR code for Bibo Busy Books`} width="260" loading="lazy" />
-                    <figcaption>
-                      Pay exactly <b class="co-php" />. Keep the reference number from your app.
-                    </figcaption>
-                  </figure>
-                </div>
-              )}
-              {m.manual && !m.qr && (
+              {m.manual && (
                 <p class="co-soon">
                   {m.label} payments are coming soon. For now, pay by card or PayPal, or{' '}
                   <a href={getPermalink('/contact/')}>message us</a> and we will help you.
@@ -84,26 +75,55 @@ const metadata = {
           data-ok-text="Thank you! We got your order. We will check your payment and email your files, usually within the day. It comes from &quot;Bibo Busy Books&quot;: if you don&#39;t see it, check your Spam or Promotions folder and tap &quot;Not spam&quot;."
           hidden
         >
-          <h3>After you pay, send us your order</h3>
           <input type="hidden" name="type" value="order" />
           <input type="hidden" name="method" value="" />
           <input type="hidden" name="items" value="" />
           <input type="hidden" name="total_php" value="" />
-          <label class="field">Your name <input type="text" name="name" autocomplete="name" required maxlength="100" /></label>
-          <label class="field"
-            >Email (we send the files here; a Gmail address works best)
-            <input type="email" name="email" autocomplete="email" required maxlength="200" placeholder="you@example.com" /></label
-          >
-          <label class="field"
-            >Reference number of your payment
-            <input type="text" name="reference" required maxlength="60" inputmode="numeric" placeholder="e.g. 1234 567 890123" /></label
-          >
           <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
-          <p class="fine">
-            We only use your details for this order. See our <a href={getPermalink('/privacy/')}>Privacy page</a>.
+
+          <div class="co-step" id="co-step1">
+            <h3>Step 1 of 2: Where do we send your files?</h3>
+            <label class="field">Your name <input type="text" name="name" autocomplete="name" required maxlength="100" /></label>
+            <label class="field"
+              >Email (we send the files here; a Gmail address works best)
+              <input type="email" name="email" autocomplete="email" required maxlength="200" placeholder="you@example.com" /></label
+            >
+            <p class="fine">
+              We only use your details for this order. See our <a href={getPermalink('/privacy/')}>Privacy page</a>.
+            </p>
+            <button type="button" class="btn primary" id="co-next">Next: show the QR code</button>
+          </div>
+
+          <div class="co-step" id="co-step2" hidden>
+            <h3 id="co-step2-title" tabindex="-1">Step 2 of 2: Scan and pay</h3>
+            <p class="co-to">
+              Files go to <b id="co-to-email"></b>
+              <button type="button" class="co-edit" id="co-back">Change</button>
+            </p>
+            {
+              PAY_METHODS.filter((m) => m.manual && m.qr).map((m) => (
+                <div class="co-panel" data-panel={m.id} data-qr hidden>
+                  <p>{m.note}</p>
+                  <figure class="co-qr">
+                    <img src={m.qr} alt={`${m.label} QR code for Bibo Busy Books`} width="260" loading="lazy" />
+                    <figcaption>
+                      Pay exactly <b class="co-php" />. Keep the reference number from your app.
+                    </figcaption>
+                  </figure>
+                </div>
+              ))
+            }
+            <label class="field"
+              >Reference number of your payment
+              <input type="text" name="reference" required disabled maxlength="60" placeholder="e.g. 1234 567 890123" /></label
+            >
+            <button type="submit" class="btn primary" id="co-send" disabled>Send my order</button>
+          </div>
+          <p class="form-status" role="status" aria-live="polite" hidden></p>
+          <p class="co-survey" id="co-survey" hidden>
+            <b>How did we do?</b> Three quick questions about our website.
+            <a class="btn" href={getPermalink('/feedback/')}>Answer the survey</a>
           </p>
-          <button type="submit" class="btn primary">Send my order</button>
-          <p class="form-status" hidden></p>
         </form>
       </div>
     </div>
@@ -152,12 +172,45 @@ const metadata = {
     (form.elements.namedItem('total_php') as HTMLInputElement).value = String(t.php);
   }
 
+  const step1 = document.getElementById('co-step1')!;
+  const step2 = document.getElementById('co-step2')!;
+  const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+
+  // Step 2 holds the QR code. Its field and button are off while it is hidden, so Enter in step 1 cannot send the form.
+  function showStep(n: 1 | 2) {
+    step1.hidden = n !== 1;
+    step2.hidden = n !== 2;
+    field('reference').disabled = n !== 2;
+    (document.getElementById('co-send') as HTMLButtonElement).disabled = n !== 2;
+  }
+
+  function next() {
+    const ok = [field('name'), field('email')].every((f) => {
+      f.value = f.value.trim();
+      return f.reportValidity();
+    });
+    if (!ok) return;
+    document.getElementById('co-to-email')!.textContent = field('email').value;
+    showStep(2);
+    document.getElementById('co-step2-title')!.focus();
+  }
+
+  document.getElementById('co-next')!.addEventListener('click', next);
+  document.getElementById('co-back')!.addEventListener('click', () => {
+    showStep(1);
+    field('email').focus();
+  });
+  step1.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.target instanceof HTMLInputElement) {
+      e.preventDefault();
+      next();
+    }
+  });
+
   function pick(id: string) {
     document.querySelectorAll<HTMLElement>('.co-panel').forEach((p) => (p.hidden = p.dataset.panel !== id));
-    const panel = document.querySelector<HTMLElement>(`.co-panel[data-panel="${id}"]`);
-    const manualReady = !!panel?.querySelector('.co-qr');
-    form.hidden = !manualReady;
-    (form.elements.namedItem('method') as HTMLInputElement).value = id;
+    form.hidden = !document.querySelector(`.co-panel[data-qr][data-panel="${id}"]`);
+    field('method').value = id;
   }
 
   document.querySelectorAll<HTMLInputElement>('input[name=paymethod]').forEach((r) =>
@@ -172,10 +225,14 @@ const metadata = {
     draw();
     PAY.hidden = false; // keep the thank-you message visible
     document.querySelectorAll<HTMLElement>('.co-methods, .co-panel').forEach((el) => (el.hidden = true));
+    step1.hidden = true;
+    step2.hidden = true;
+    document.getElementById('co-survey')!.hidden = false;
   });
   document.addEventListener('bibo:cart', draw);
 
   draw();
+  showStep(1);
   pick('card');
   if (getCart().length) track('checkout_start');
 </script>
@@ -197,4 +254,10 @@ const metadata = {
   .co-soon { padding: 12px 14px; border-radius: var(--radius-sm); background: var(--cream-2); }
   .co-form { margin-top: 10px; }
   .co-form h3 { margin: 0; }
+  .co-step { display: grid; gap: 14px; }
+  .co-step h3 { scroll-margin-top: 130px; }
+  .co-step[hidden], .co-survey[hidden] { display: none; }
+  .co-to { margin: 0; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--cream-2); overflow-wrap: anywhere; }
+  .co-edit { font: inherit; font-weight: 700; color: var(--navy); background: none; border: 0; padding: 8px; text-decoration: underline; cursor: pointer; }
+  .co-survey { display: grid; gap: 10px; justify-items: start; margin: 0; }
 </style>
