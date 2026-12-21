@@ -3,6 +3,7 @@
 // Facts must match books/<slug>/book.md and output/<slug>/listing.md. No reviews, ratings or claims.
 import type { ImageMetadata } from 'astro';
 
+import { GRADE_BOOKS } from './books-grades';
 import krCover from '~/assets/images/books/kinder-ready/kr-cover.webp';
 import krCoverSquare from '~/assets/images/books/kinder-ready/kr-cover-square.webp';
 import krSampler from '~/assets/images/books/kinder-ready/kr-sampler-square.webp';
@@ -65,7 +66,7 @@ export interface Book {
   coverSquare: ImageMetadata;
   samplerCover?: ImageMetadata;
   samplerCoverAlt?: string;
-  related?: { slug: string; title: string; text: string; image: ImageMetadata }; // cross-sell band (books without a sampler)
+  related?: { slug: string; title: string; text: string; image: ImageMetadata; link?: string }; // cross-sell band (books without a sampler)
   previews: Preview[]; // gallery on the book page (first = cover)
   featured: Preview[]; // 3 small previews on the home page card
   meta: string[]; // chips in the buy box
@@ -337,6 +338,7 @@ export const BOOKS: Book[] = [
       license: 'one home or one classroom',
     },
   },
+  ...GRADE_BOOKS,
   {
     slug: 'dino-busy-book',
     title: 'My First Dino',

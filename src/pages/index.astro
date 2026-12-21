@@ -9,7 +9,7 @@ import { getPermalink } from '~/utils/permalinks';
 
 const bookHref = getPermalink(`/books/${book.slug}/`);
 const shopHref = getPermalink('/shop/');
-const more = BOOKS.filter((b) => b.slug !== book.slug);
+const more = BOOKS.filter((b) => b.slug !== book.slug && !b.slug.endsWith('-english'));
 
 const metadata = {
   title: 'Bibo Busy Books: printable, reusable busy books for kids',

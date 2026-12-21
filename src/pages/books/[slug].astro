@@ -83,7 +83,7 @@ const productSchema = {
           <a class="buy-now" href={book.gumroadUrl}>or buy now with card / PayPal on Gumroad →</a>
           <p class="after">Digital download. Nothing is shipped.</p>
           {book.samplerUrl && <a class="free-link" href={samplerHref}>Try 5 pages free first →</a>}
-          {book.related && <a class="free-link" href={getPermalink(`/books/${book.related.slug}/`)}>{book.related.title} See the {book.related.slug.includes('mini') ? 'mini' : 'full'} book →</a>}
+          {book.related && <a class="free-link" href={getPermalink(`/books/${book.related.slug}/`)}>{book.related.title} {book.related.link ?? `See the ${book.related.slug.includes('mini') ? 'mini' : 'full'} book`} →</a>}
         </aside>
       </div>
     </div>
