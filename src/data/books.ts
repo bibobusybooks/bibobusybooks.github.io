@@ -4,6 +4,7 @@
 import type { ImageMetadata } from 'astro';
 
 import { GRADE_BOOKS } from './books-grades';
+import { SPACE_BOOKS } from './books-space';
 import krCover from '~/assets/images/books/kinder-ready/kr-cover.webp';
 import krCoverSquare from '~/assets/images/books/kinder-ready/kr-cover-square.webp';
 import krSampler from '~/assets/images/books/kinder-ready/kr-sampler-square.webp';
@@ -338,6 +339,7 @@ export const BOOKS: Book[] = [
       license: 'one home or one classroom',
     },
   },
+  ...SPACE_BOOKS,
   ...GRADE_BOOKS,
   {
     slug: 'dino-busy-book',
