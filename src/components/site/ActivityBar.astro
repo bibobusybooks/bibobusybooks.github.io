@@ -13,13 +13,13 @@ import { PUBLIC_FORMS_URL } from '~/config';
   const MIN = 3;
   const bar = document.getElementById('activity-bar');
   const url = bar?.dataset.formsUrl || '';
-  type Week = { add_to_cart?: number; samplers?: number; sales?: number };
+  type Week = { samplers?: number; sales?: number };
 
   function show(w: Week) {
     if (!bar) return;
     const parts: string[] = [];
     if ((w.sales || 0) >= MIN) parts.push(`📚 ${w.sales} busy books sold this week`);
-    if ((w.add_to_cart || 0) >= MIN) parts.push(`🛒 ${w.add_to_cart} parents added a busy book to their cart this week`);
+    // Cart line hidden (Boss, 2026-12-21): add_to_cart counts clicks, including our own tests, not different parents.
     if ((w.samplers || 0) >= MIN) parts.push(`🎁 ${w.samplers} families got the free sampler this week`);
     if (!parts.length) return;
     bar.querySelector('.txt')!.textContent = parts.join('  ·  ');
