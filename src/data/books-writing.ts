@@ -29,7 +29,7 @@ export const WRITING_BOOKS: Book[] = [
     priceNote: 'one price',
     priceUSD: 3.5,
     pricePHP: 199, // Boss flat price, 2026-12-22
-    gumroadUrl: '', // empty until the Gumroad listing is live: card checkout is hidden, GCash / bank still work
+    gumroadUrl: 'https://migsbaldemore.gumroad.com/l/writing-practice-busy-book-level-1',
     cover: img('cover'),
     coverAlt: 'Writing Practice Busy Book Level 1 cover: tracing lines and first letters',
     coverSquare: img('cover-square'),
