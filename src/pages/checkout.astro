@@ -159,6 +159,11 @@ const metadata = {
     g.innerHTML = '';
     items.forEach((s) => {
       const li = document.createElement('li');
+      if (!all[s].gumroad) {
+        li.textContent = `${all[s].title}: card / PayPal is coming soon. Please pay by GCash or bank transfer.`;
+        g.appendChild(li);
+        return;
+      }
       const a = document.createElement('a');
       a.className = 'btn primary';
       a.href = all[s].gumroad + (all[s].gumroad.includes('?') ? '&' : '?') + 'wanted=true';
