@@ -30,6 +30,12 @@ export const WRITING_BOOKS: Book[] = [
     priceUSD: 3.5,
     pricePHP: 199, // Boss flat price, 2026-12-22
     gumroadUrl: 'https://migsbaldemore.gumroad.com/l/writing-practice-busy-book-level-1',
+    samplerUrl: 'https://migsbaldemore.gumroad.com/l/writing-practice-level-1-free-sample',
+    samplerTitle: 'Writing Practice Level 1 Sample',
+    samplerPages: 'tracing lines, round letters, numbers 0–10 and First Sounds with its picture pieces',
+    samplerCount: 4,
+    samplerCover: img('sampler-square'),
+    samplerCoverAlt: 'Writing Practice Busy Book Level 1 free sample cover',
     cover: img('cover'),
     coverAlt: 'Writing Practice Busy Book Level 1 cover: tracing lines and first letters',
     coverSquare: img('cover-square'),

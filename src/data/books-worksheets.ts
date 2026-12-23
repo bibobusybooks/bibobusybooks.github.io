@@ -48,6 +48,11 @@ export const WORKSHEET_BOOKS: Book[] = [
     priceUSD: 3.5,
     pricePHP: 199, // Boss flat price, 2026-12-22
     gumroadUrl: 'https://migsbaldemore.gumroad.com/l/feelings-good-manners-worksheets',
+    samplerUrl: 'https://migsbaldemore.gumroad.com/l/feelings-good-manners-free-sampler',
+    samplerTitle: 'Feelings & Good Manners Sampler',
+    samplerPages: '2 feelings pages, BREATHE, Opo and Hindi Po, and My Morning, in English and in Filipino',
+    samplerCover: img('feelings-manners/sampler-square'),
+    samplerCoverAlt: 'Feelings & Good Manners free sampler cover: 5 pages in English and 5 in Filipino',
     cover: img('feelings-manners/cover'),
     coverAlt: 'Feelings & Good Manners Worksheets covers: the English edition and the Filipino edition',
     coverSquare: img('feelings-manners/cover-square'),

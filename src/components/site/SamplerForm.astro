@@ -39,7 +39,7 @@ const thanksId = `${id}-thanks`;
   <h2 tabindex="-1">Thank you! Your free pages are ready.</h2>
   <p>Get the {book.samplerTitle} ({book.samplerPages}) on our Gumroad page. It is free.</p>
   <a class="btn primary big" href={book.samplerUrl}>Download the free Sampler</a>
-  <p class="fine" style="margin-top:14px">Tip: print at "Actual size" (100%). Adult supervision needed for cut-outs.</p>
+  <p class="fine" style="margin-top:14px">Tip: print at "Actual size" (100%). {book.facts.cutoutSheets > 0 ? 'Adult supervision needed for cut-outs.' : 'An adult stays nearby while children use crayons and pencils.'}</p>
 </div>
 
 <script>

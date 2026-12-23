@@ -25,7 +25,8 @@ const gallery = await Promise.all(
   })
 );
 const first = gallery[0];
-const samplerHref = getPermalink('/free-sampler/');
+// Kinder Ready is the first card on the page; other samplers have their own card at #<slug>
+const samplerHref = getPermalink('/free-sampler/') + (book.slug === 'kinder-ready' ? '' : `#${book.slug}`);
 const cover = await getImage({ src: book.cover, width: 1200, format: 'webp' });
 // Shared links show this book's own cover. Kinder Ready keeps the site default (og-cover.png is its cover).
 // Christmas pack: crop from the bottom, so its footer strip is not cut through the text.
@@ -95,7 +96,7 @@ const productSchema = {
           <button type="button" class="btn primary big" data-add-to-cart={book.slug} data-label="Add to cart">Add to cart</button>
           {book.gumroadUrl && <a class="buy-now" href={book.gumroadUrl}>or buy now with card / PayPal on Gumroad →</a>}
           <p class="after">Digital download. Nothing is shipped.</p>
-          {book.samplerUrl && <a class="free-link" href={samplerHref}>Try 5 pages free first →</a>}
+          {book.samplerUrl && <a class="free-link" href={samplerHref}>Try {book.samplerCount ?? 5} pages free first →</a>}
           {book.related && <a class="free-link" href={getPermalink(`/books/${book.related.slug}/`)}>{book.related.title} {book.related.link ?? `See the ${book.related.slug.includes('mini') ? 'mini' : 'full'} book`} →</a>}
         </aside>
       </div>
@@ -196,7 +197,7 @@ const productSchema = {
         <div class="sampler-band card">
           <Image src={book.samplerCover} widths={[220, 440]} sizes="220px" alt={book.samplerCoverAlt || ''} />
           <div>
-            <h2 style="margin-bottom:.25em">Not sure yet? Try 5 pages free.</h2>
+            <h2 style="margin-bottom:.25em">Not sure yet? Try {book.samplerCount ?? 5} pages free.</h2>
             <p style="margin:0">The {book.samplerTitle} has the {book.samplerPages}.</p>
           </div>
           <a class="btn big" href={samplerHref}>Get the free pages</a>

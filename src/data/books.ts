@@ -64,6 +64,7 @@ export interface Book {
   samplerUrl?: string; // free Sampler on Gumroad
   samplerTitle?: string;
   samplerPages?: string; // what the free Sampler has
+  samplerCount?: number; // activity pages in the free Sampler (default 5)
   cover: ImageMetadata;
   coverAlt: string;
   coverSquare: ImageMetadata;
