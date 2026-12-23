@@ -27,10 +27,23 @@ const gallery = await Promise.all(
 const first = gallery[0];
 const samplerHref = getPermalink('/free-sampler/');
 const cover = await getImage({ src: book.cover, width: 1200, format: 'webp' });
+// Shared links show this book's own cover. Kinder Ready keeps the site default (og-cover.png is its cover).
+// Christmas pack: crop from the bottom, so its footer strip is not cut through the text.
+const og = await getImage({
+  src: book.cover,
+  width: 1200,
+  height: 626,
+  fit: 'cover',
+  position: book.slug === 'christmas-break-busy-pack' ? 'top' : 'center',
+  format: 'jpg',
+});
+const openGraph =
+  book.slug === 'kinder-ready' ? {} : { images: [{ url: String(new URL(og.src, Astro.site)), width: 1200, height: 626 }] };
 
 const metadata = {
   title: book.seoTitle,
   description: `${book.description} Printable PDF, US Letter + A4.`,
+  openGraph,
 };
 
 const productSchema = {
